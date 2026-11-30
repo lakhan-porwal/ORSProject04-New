@@ -24,6 +24,8 @@
 
 	<div align="center">
 
+		<h1>College List</h1>
+
 		<form action="<%=ORSView.COLLEGE_LIST_CTL%>" method="post">
 			<input type="hidden" name="pageNo" value="<%=pageNo%>">
 

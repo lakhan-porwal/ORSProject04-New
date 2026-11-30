@@ -25,6 +25,8 @@
 
 	<div align="center">
 
+		<h1>Role list</h1>
+
 		<form action="<%=ORSView.ROLE_LIST_CTL%>" method="post">
 			<input type="hidden" name="pageNo" value="<%=pageNo%>">
 

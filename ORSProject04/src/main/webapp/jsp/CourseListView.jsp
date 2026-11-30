@@ -28,6 +28,8 @@
 	<%@ include file="Header.jsp"%>
 
 	<div align="center">
+	
+	<h1>Course list</h1>
 
 		<form action="<%=ORSView.COURSE_LIST_CTL%>" method="post">
 		<input type="hidden" name="pageNo" value="<%=pageNo%>">
