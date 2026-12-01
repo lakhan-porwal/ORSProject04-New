@@ -51,6 +51,20 @@ public abstract class BaseListCtl<B extends BaseBean, M extends BaseModel> exten
 
 		pageNo = (pageNo == 0) ? 1 : pageNo;
 
+		if (OP_DELETE.equalsIgnoreCase(op)) {
+			String[] ids = request.getParameterValues("ids");
+
+			if (ids != null && ids.length > 0) {
+				pageNo = 1;
+				for (String id : ids) {
+					model.delete(DataUtility.getInt(id));
+				}
+				ServletUtility.setSuccessMessage("record deleted successfully", request);
+			} else {
+				ServletUtility.setErrorMessage("select at least one record to delete", request);
+			}
+		}
+
 		if (OP_SEARCH.equalsIgnoreCase(op)) {
 			pageNo = 1;
 		}
@@ -65,7 +79,6 @@ public abstract class BaseListCtl<B extends BaseBean, M extends BaseModel> exten
 
 		List<B> list = model.search(bean, pageNo, pageSize);
 		List<B> nextList = model.search(bean, pageNo + 1, pageSize);
-
 
 		ServletUtility.setList(list, request);
 		ServletUtility.setPageNo(pageNo, request);

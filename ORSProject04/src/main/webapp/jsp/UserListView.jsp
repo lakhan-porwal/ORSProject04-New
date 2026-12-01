@@ -24,8 +24,10 @@
 
 
 	<div align="center">
-	
-	<h1>Marksheet list</h1>
+
+		<h1>User List</h1>
+		<h3 style="color: red"><%=ServletUtility.getErrorMessage(request)%></h3>
+		<h3 style="color: green"><%=ServletUtility.getSuccessMessage(request)%></h3>
 
 		<form action="<%=ORSView.USER_LIST_CTL%>" method="post">
 			<input type="hidden" name="pageNo" value="<%=pageNo%>">
@@ -48,6 +50,10 @@
 
 				<tr>
 
+					<th><input type="checkbox"
+						onclick="document.querySelectorAll('input[name=ids]').forEach(c=>c.checked=this.checked)">select
+						all</th>
+
 					<th>S No.</th>
 					<th>First Name</th>
 					<th>Last Name</th>
@@ -64,6 +70,8 @@
 				%>
 
 				<tr align="center">
+					<td><input type="checkbox" name="ids"
+						value="<%=bean.getId()%>"></td>
 					<td><%=index++%></td>
 					<td><%=bean.getFirstName()%></td>
 					<td><%=bean.getLastName()%></td>
@@ -87,7 +95,10 @@
 					<td><input type="submit" name="operation"
 						<%=pageNo == 1 ? "disabled" : ""%>
 						value="<%=UserListCtl.OP_PREVIOUS%>"></td>
-					<th></th>
+
+					<td align="center"><input type="submit" name="operation"
+						value="<%=UserListCtl.OP_DELETE%>"></td>
+
 					<td align="right"><input type="submit" name="operation"
 						<%=nextList.size() == 0 ? "disabled" : ""%>
 						value="<%=UserListCtl.OP_NEXT%>"></td>

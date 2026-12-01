@@ -1,12 +1,13 @@
 package in.co.rays.proj4.bean;
 
 import java.sql.ResultSet;
-import java.sql.Date;
+import java.util.Date;
 
 public class FacultyBean extends BaseBean {
 
 	private long collegeId;
 	private String collegeName;
+
 	private String firstName;
 	private String lastName;
 	private String email;

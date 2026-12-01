@@ -28,11 +28,14 @@
 	<%@ include file="Header.jsp"%>
 
 	<div align="center">
-	
-	<h1>Course list</h1>
+
+		<h1>Course List</h1>
+
+		<h3 style="color: red"><%=ServletUtility.getErrorMessage(request)%></h3>
+		<h3 style="color: green"><%=ServletUtility.getSuccessMessage(request)%></h3>
 
 		<form action="<%=ORSView.COURSE_LIST_CTL%>" method="post">
-		<input type="hidden" name="pageNo" value="<%=pageNo%>">
+			<input type="hidden" name="pageNo" value="<%=pageNo%>">
 
 			<table>
 				<tr>
@@ -46,7 +49,12 @@
 
 			<table width="100%" border="1">
 				<tr>
-					<th>S NO.</th>
+
+					<th><input type="checkbox"
+						onclick="document.querySelectorAll('input[name=ids]').forEach(c=>c.checked=this.checked)">select
+						all</th>
+
+					<th>S No.</th>
 					<th>Name</th>
 					<th>Description</th>
 					<th>Duration</th>
@@ -58,6 +66,8 @@
 				%>
 
 				<tr align="center">
+					<td><input type="checkbox" name="ids"
+						value="<%=bean.getId()%>"></td>
 					<td><%=index++%></td>
 					<td><%=bean.getName()%></td>
 					<td><%=bean.getDescription()%></td>
@@ -75,6 +85,9 @@
 					<td><input type="submit" name="operation"
 						<%=pageNo == 1 ? "disabled" : ""%>
 						value="<%=CourseListCtl.OP_PREVIOUS%>"></td>
+
+					<td align="center"><input type="submit" name="operation"
+						value="<%=CourseListCtl.OP_DELETE%>"></td>
 
 					<td align="right"><input type="submit" name="operation"
 						<%=nextList.size() == 0 ? "disabled" : ""%>

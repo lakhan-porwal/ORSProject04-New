@@ -2,6 +2,7 @@ package in.co.rays.proj4.controller;
 
 import in.co.rays.proj4.bean.SubjectBean;
 import in.co.rays.proj4.model.SubjectModel;
+import in.co.rays.proj4.util.DataUtility;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
 
@@ -13,9 +14,9 @@ public class SubjectListCtl extends BaseListCtl<SubjectBean, SubjectModel> {
 
 		SubjectBean bean = new SubjectBean();
 
-		bean.setName(request.getParameter("name"));
-		bean.setDescription(request.getParameter("description"));
-		bean.setCourseId(Long.parseLong(request.getParameter("courseId")));
+		bean.setName(DataUtility.getString(request.getParameter("name")));
+		bean.setDescription(DataUtility.getString(request.getParameter("description")));
+		bean.setCourseId(DataUtility.getLong(request.getParameter("courseId")));
 
 		return bean;
 	}

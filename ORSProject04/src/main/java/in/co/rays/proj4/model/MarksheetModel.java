@@ -1,4 +1,3 @@
-
 package in.co.rays.proj4.model;
 
 import java.sql.Connection;
@@ -13,193 +12,184 @@ import in.co.rays.proj4.util.JDBCDataSource;
 
 public class MarksheetModel extends BaseModel<MarksheetBean> {
 
-    @Override
-    public long add(MarksheetBean bean)
-            throws ApplicationException, DuplicateRecordException {
+	@Override
+	public long add(MarksheetBean bean) throws ApplicationException, DuplicateRecordException {
 
-        Connection conn = null;
-        PreparedStatement pstmt = null;
-        long pk = 0;
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		long pk = 0;
 
-        MarksheetBean existBean = findByRollNo(bean.getRollNo());
+		MarksheetBean existBean = findByRollNo(bean.getRollNo());
 
-        if (existBean != null) {
-            throw new DuplicateRecordException("Marksheet already exists");
-        }
+		if (existBean != null) {
+			throw new DuplicateRecordException("Marksheet already exists");
+		}
 
-        StudentModel smodel = new StudentModel();
-        StudentBean sbean = smodel.findByPK(bean.getStudentId());
+		StudentModel smodel = new StudentModel();
+		StudentBean sbean = smodel.findByPK(bean.getStudentId());
 
-        if (sbean == null) {
-            throw new ApplicationException("Student does not exist");
-        }
+		if (sbean == null) {
+			throw new ApplicationException("Student does not exist");
+		}
 
-       // bean.setName(sbean.getFirstName() + " " + sbean.getLastName());
+		// bean.setName(sbean.getFirstName() + " " + sbean.getLastName());
 
-        try {
-            conn = JDBCDataSource.getConnection();
-            conn.setAutoCommit(false);
+		try {
+			conn = JDBCDataSource.getConnection();
+			conn.setAutoCommit(false);
 
-            pk = nextPK();
+			pk = nextPK();
 
-            pstmt = conn.prepareStatement(
-                    "INSERT INTO ST_MARKSHEET "
-                    + "(ID, ROLL_NO, STUDENT_ID, NAME, PHYSICS, CHEMISTRY, "
-                    + "MATHS, CREATED_BY, MODIFIED_BY, CREATED_DATETIME, MODIFIED_DATETIME) "
-                    + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+			pstmt = conn.prepareStatement(
+					"INSERT INTO ST_MARKSHEET " + "(ID, ROLL_NO, STUDENT_ID, NAME, PHYSICS, CHEMISTRY, "
+							+ "MATHS, CREATED_BY, MODIFIED_BY, CREATED_DATETIME, MODIFIED_DATETIME) "
+							+ "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
 
-            pstmt.setLong(1, pk);
-            pstmt.setString(2, bean.getRollNo());
-            pstmt.setLong(3, bean.getStudentId());
-            pstmt.setString(4, bean.getName());
-            pstmt.setInt(5, bean.getPhysics());
-            pstmt.setInt(6, bean.getChemistry());
-            pstmt.setInt(7, bean.getMaths());
-            pstmt.setString(8, bean.getCreatedBy());
-            pstmt.setString(9, bean.getModifiedBy());
-            pstmt.setTimestamp(10, bean.getCreatedDateTime());
-            pstmt.setTimestamp(11, bean.getModifiedDateTime());
+			pstmt.setLong(1, pk);
+			pstmt.setString(2, bean.getRollNo());
+			pstmt.setLong(3, bean.getStudentId());
+			pstmt.setString(4, bean.getName());
+			pstmt.setInt(5, bean.getPhysics());
+			pstmt.setInt(6, bean.getChemistry());
+			pstmt.setInt(7, bean.getMaths());
+			pstmt.setString(8, bean.getCreatedBy());
+			pstmt.setString(9, bean.getModifiedBy());
+			pstmt.setTimestamp(10, bean.getCreatedDateTime());
+			pstmt.setTimestamp(11, bean.getModifiedDateTime());
 
-            pstmt.executeUpdate();
-            conn.commit();
+			pstmt.executeUpdate();
+			conn.commit();
 
-        } catch (Exception e) {
-            try {
-                if (conn != null) {
-                    conn.rollback();
-                }
-            } catch (SQLException ex) {
-                throw new ApplicationException(
-                        "Marksheet add rollback exception: " + ex.getMessage());
-            }
+		} catch (Exception e) {
+			try {
+				if (conn != null) {
+					conn.rollback();
+				}
+			} catch (SQLException ex) {
+				throw new ApplicationException("Marksheet add rollback exception: " + ex.getMessage());
+			}
 
-            throw new ApplicationException(
-                    "Exception in adding Marksheet: " + e.getMessage());
+			throw new ApplicationException("Exception in adding Marksheet: " + e.getMessage());
 
-        } finally {
-            try {
-                if (pstmt != null) {
-                    pstmt.close();
-                }
-            } catch (SQLException e) {
-                e.printStackTrace();
-            }
+		} finally {
+			try {
+				if (pstmt != null) {
+					pstmt.close();
+				}
+			} catch (SQLException e) {
+				e.printStackTrace();
+			}
 
-            JDBCDataSource.closeConnection(conn);
-        }
+			JDBCDataSource.closeConnection(conn);
+		}
 
-        return pk;
-    }
+		return pk;
+	}
 
-    @Override
-    public void update(MarksheetBean bean)
-            throws ApplicationException, DuplicateRecordException {
+	@Override
+	public void update(MarksheetBean bean) throws ApplicationException, DuplicateRecordException {
 
-        Connection conn = null;
-        PreparedStatement pstmt = null;
+		Connection conn = null;
+		PreparedStatement pstmt = null;
 
-        MarksheetBean existBean = findByRollNo(bean.getRollNo());
+		MarksheetBean existBean = findByRollNo(bean.getRollNo());
 
-        if (existBean != null && existBean.getId() != bean.getId()) {
-            throw new DuplicateRecordException("Marksheet already exists");
-        }
+		if (existBean != null && existBean.getId() != bean.getId()) {
+			throw new DuplicateRecordException("Marksheet already exists");
+		}
 
-        StudentModel smodel = new StudentModel();
-        StudentBean sbean = smodel.findByPK(bean.getStudentId());
-        
-        if (sbean == null) {
-            throw new ApplicationException("Student does not exist");
-        }
+		StudentModel smodel = new StudentModel();
+		StudentBean sbean = smodel.findByPK(bean.getStudentId());
 
-        bean.setName(sbean.getFirstName() + " " + sbean.getLastName());
+		if (sbean == null) {
+			throw new ApplicationException("Student does not exist");
+		}
 
-        try {
-            conn = JDBCDataSource.getConnection();
-            conn.setAutoCommit(false);
+		bean.setName(sbean.getFirstName() + " " + sbean.getLastName());
 
-            pstmt = conn.prepareStatement(
-                    "UPDATE ST_MARKSHEET SET ROLL_NO=?, STUDENT_ID=?, NAME=?, "
-                    + "PHYSICS=?, CHEMISTRY=?, MATHS=?, "
-                    + "MODIFIED_BY=?, MODIFIED_DATETIME=? WHERE ID=?");
+		try {
+			conn = JDBCDataSource.getConnection();
+			conn.setAutoCommit(false);
 
-            pstmt.setString(1, bean.getRollNo());
-            pstmt.setLong(2, bean.getStudentId());
-            pstmt.setString(3, bean.getName());
-            pstmt.setInt(4, bean.getPhysics());
-            pstmt.setInt(5, bean.getChemistry());
-            pstmt.setInt(6, bean.getMaths());
-            pstmt.setString(7, bean.getModifiedBy());
-            pstmt.setTimestamp(8, bean.getModifiedDateTime());
-            pstmt.setLong(9, bean.getId());
+			pstmt = conn.prepareStatement("UPDATE ST_MARKSHEET SET ROLL_NO=?, STUDENT_ID=?, NAME=?, "
+					+ "PHYSICS=?, CHEMISTRY=?, MATHS=?, " + "MODIFIED_BY=?, MODIFIED_DATETIME=? WHERE ID=?");
 
-            pstmt.executeUpdate();
-            conn.commit();
+			pstmt.setString(1, bean.getRollNo());
+			pstmt.setLong(2, bean.getStudentId());
+			pstmt.setString(3, bean.getName());
+			pstmt.setInt(4, bean.getPhysics());
+			pstmt.setInt(5, bean.getChemistry());
+			pstmt.setInt(6, bean.getMaths());
+			pstmt.setString(7, bean.getModifiedBy());
+			pstmt.setTimestamp(8, bean.getModifiedDateTime());
+			pstmt.setLong(9, bean.getId());
 
-        } catch (Exception e) {
-            try {
-                if (conn != null) {
-                    conn.rollback();
-                }
-            } catch (SQLException ex) {
-                throw new ApplicationException(
-                        "Marksheet update rollback exception: " + ex.getMessage());
-            }
+			pstmt.executeUpdate();
+			conn.commit();
 
-            throw new ApplicationException(
-                    "Exception in updating Marksheet: " + e.getMessage());
+		} catch (Exception e) {
+			try {
+				if (conn != null) {
+					conn.rollback();
+				}
+			} catch (SQLException ex) {
+				throw new ApplicationException("Marksheet update rollback exception: " + ex.getMessage());
+			}
 
-        } finally {
-            try {
-                if (pstmt != null) {
-                    pstmt.close();
-                }
-            } catch (SQLException e) {
-                e.printStackTrace();
-            }
+			throw new ApplicationException("Exception in updating Marksheet: " + e.getMessage());
 
-            JDBCDataSource.closeConnection(conn);
-        }
-    }
+		} finally {
+			try {
+				if (pstmt != null) {
+					pstmt.close();
+				}
+			} catch (SQLException e) {
+				e.printStackTrace();
+			}
 
-    public MarksheetBean findByRollNo(String rollNo)
-            throws ApplicationException {
-        return findByUniqueColumn("ROLL_NO", rollNo);
-    }
+			JDBCDataSource.closeConnection(conn);
+		}
+	}
 
-    @Override
-    public String getTable() {
-        return "st_marksheet";
-    }
+	public MarksheetBean findByRollNo(String rollNo) throws ApplicationException {
+		return findByUniqueColumn("ROLL_NO", rollNo);
+	}
 
-    @Override
-    public MarksheetBean getBean() {
-        return new MarksheetBean();
-    }
+	@Override
+	public String getTable() {
+		return "st_marksheet";
+	}
 
-    @Override
-    public String getWhereClause(MarksheetBean bean) {
+	@Override
+	public MarksheetBean getBean() {
+		return new MarksheetBean();
+	}
 
-        StringBuffer sql = new StringBuffer();
+	@Override
+	public String getWhereClause(MarksheetBean bean) {
 
-        if (bean != null) {
+		StringBuffer sql = new StringBuffer();
 
-            if (bean.getId() > 0) {
-                sql.append(" AND ID = " + bean.getId());
-            }
+		if (bean != null) {
 
-            if (bean.getRollNo() != null && bean.getRollNo().length() > 0) {
-                sql.append(" AND ROLL_NO LIKE '" + bean.getRollNo() + "%'");
-            }
+			if (bean.getId() > 0) {
+				sql.append(" AND ID = " + bean.getId());
+			}
 
-            if (bean.getStudentId() > 0) {
-                sql.append(" AND STUDENT_ID = " + bean.getStudentId());
-            }
+			if (bean.getRollNo() != null && !bean.getRollNo().trim().isEmpty()) {
+				sql.append(" AND ROLL_NO LIKE '" + bean.getRollNo().trim() + "%'");
+			}
 
-            if (bean.getName() != null && bean.getName().length() > 0) {
-                sql.append(" AND NAME LIKE '" + bean.getName() + "%'");
-            }
-        }
+			if (bean.getStudentId() > 0) {
+				sql.append(" AND STUDENT_ID = " + bean.getStudentId());
+			}
 
-        return sql.toString();
-    }
+			if (bean.getName() != null && !bean.getName().trim().isEmpty()) {
+				sql.append(" AND NAME LIKE '%" + bean.getName().trim() + "%'");
+			}
+		}
+
+		return sql.toString();
+
+	}
 }

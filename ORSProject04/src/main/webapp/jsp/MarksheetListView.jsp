@@ -32,6 +32,8 @@
 	<div align="center">
 
 		<h1>Marksheet List</h1>
+		<h3 style="color: red"><%=ServletUtility.getErrorMessage(request)%></h3>
+		<h3 style="color: green"><%=ServletUtility.getSuccessMessage(request)%></h3>
 
 		<form action="<%=ORSView.MARKSHEET_LIST_CTL%>" method="post">
 
@@ -41,16 +43,16 @@
 
 				<tr>
 					<td>Roll No</td>
-					<td><input type="text" name="rollNo"
-						placeholder="Enter Roll No"></td>
+					<td><input type="number" name="rollNo"
+						placeholder="Search by RollNo"></td>
 
 					<td>Student ID</td>
 					<td><input type="text" name="studentId"
-						placeholder="Enter Student ID"></td>
+						placeholder="Search by StudentID"></td>
 
 					<td>Name</td>
-					<td><input type="text" name="name" placeholder="Enter Name">
-					</td>
+					<td><input type="text" name="name"
+						placeholder="Search by Name"></td>
 
 					<td><input type="submit" name="operation"
 						value="<%=MarksheetListCtl.OP_SEARCH%>"></td>
@@ -61,6 +63,11 @@
 			<table border="1" width="100%">
 
 				<tr>
+
+					<th><input type="checkbox"
+						onclick="document.querySelectorAll('input[name=ids]').forEach(c=>c.checked=this.checked)">select
+						all</th>
+
 					<th>S.No.</th>
 					<th>Roll No</th>
 					<th>Student ID</th>
@@ -76,6 +83,8 @@
 				%>
 
 				<tr>
+					<td><input type="checkbox" name="ids"
+						value="<%=bean.getId()%>"></td>
 					<td><%=index++%></td>
 					<td><%=bean.getRollNo()%></td>
 					<td><%=bean.getStudentId()%></td>
@@ -91,14 +100,18 @@
 
 			</table>
 
-			<table>
+			<table width="100%">
 				<tr>
-					<td><input type="submit" name="operation" value="Previous"
+					<td><input type="submit" name="operation"
+						value="<%=MarksheetListCtl.OP_PREVIOUS%>"
 						<%=pageNo <= 1 ? "disabled" : ""%>></td>
 
-					<td><input type="submit" name="operation" value="Next"
-						<%=nextList == null || nextList.isEmpty() ? "disabled" : ""%>>
-					</td>
+					<td align="center"><input type="submit" name="operation"
+						value="<%=MarksheetListCtl.OP_DELETE%>"></td>
+
+					<td align="right"><input type="submit" name="operation"
+						value="<%=MarksheetListCtl.OP_NEXT%>"
+						<%=nextList.size() == 0 ? "disabled" : ""%>></td>
 				</tr>
 			</table>
 

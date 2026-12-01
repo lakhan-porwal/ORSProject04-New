@@ -1,9 +1,8 @@
 package in.co.rays.proj4.controller;
 
-import java.sql.Date;
-
 import in.co.rays.proj4.bean.StudentBean;
 import in.co.rays.proj4.model.StudentModel;
+import in.co.rays.proj4.util.DataUtility;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
 
@@ -15,13 +14,13 @@ public class StudentListCtl extends BaseListCtl<StudentBean, StudentModel> {
 
 		StudentBean bean = new StudentBean();
 
-		bean.setFirstName(request.getParameter("firstName"));
-		bean.setLastName(request.getParameter("lastName"));
-		bean.setDob(Date.valueOf(request.getParameter("dob")));
-		bean.setMobileNo(request.getParameter("mobileNo"));
-		bean.setEmail(request.getParameter("email"));
-		bean.setCollegeId(Long.parseLong(request.getParameter("collegeId")));
-		bean.setCollegeName(request.getParameter("collegeName"));
+		bean.setCollegeId(DataUtility.getLong(request.getParameter("collegeId")));
+		bean.setFirstName(DataUtility.getString(request.getParameter("firstName")));
+		bean.setLastName(DataUtility.getString(request.getParameter("lastName")));
+		bean.setDob(DataUtility.getDate(request.getParameter("dateOfBirth")));
+		bean.setMobileNo(DataUtility.getString(request.getParameter("mobileNo")));
+		bean.setEmail(DataUtility.getString(request.getParameter("email")));
+		bean.setCollegeName(DataUtility.getString(request.getParameter("collegeName")));
 
 		return bean;
 	}

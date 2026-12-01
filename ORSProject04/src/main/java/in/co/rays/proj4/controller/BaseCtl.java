@@ -86,6 +86,14 @@ public abstract class BaseCtl<B extends BaseBean, M extends BaseModel> extends H
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 
+		long id = DataUtility.getLong(request.getParameter("id"));
+		M model = getModel();
+
+		if (id > 0) {
+			BaseBean bean = model.findByPK(id);
+			ServletUtility.setBean(bean, request);
+		}
+
 		ServletUtility.forward(getView(), request, response);
 	}
 

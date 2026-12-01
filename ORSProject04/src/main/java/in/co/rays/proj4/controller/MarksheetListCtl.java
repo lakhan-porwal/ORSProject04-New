@@ -2,54 +2,36 @@ package in.co.rays.proj4.controller;
 
 import in.co.rays.proj4.bean.MarksheetBean;
 import in.co.rays.proj4.model.MarksheetModel;
+import in.co.rays.proj4.util.DataUtility;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
 
 @WebServlet("/MarksheetListCtl")
 public class MarksheetListCtl extends BaseListCtl<MarksheetBean, MarksheetModel> {
 
-    @Override
-    public MarksheetBean populateBean(HttpServletRequest request) {
+	@Override
+	public MarksheetBean populateBean(HttpServletRequest request) {
 
-        MarksheetBean bean = new MarksheetBean();
+		MarksheetBean bean = new MarksheetBean();
 
-        bean.setRollNo(request.getParameter("rollNo"));
-        bean.setName(request.getParameter("name"));
+		bean.setRollNo(DataUtility.getString(request.getParameter("rollNo")));
+		bean.setStudentId(DataUtility.getLong(request.getParameter("studentId")));
+		bean.setName(DataUtility.getString(request.getParameter("name")));
+		bean.setPhysics(DataUtility.getInt(request.getParameter("physics")));
+		bean.setChemistry(DataUtility.getInt(request.getParameter("chemistry")));
+		bean.setMaths(DataUtility.getInt(request.getParameter("maths")));
 
-        String studentId = request.getParameter("studentId");
+		return bean;
+	}
 
-        if (studentId != null && !studentId.trim().isEmpty()) {
-            bean.setStudentId(Long.parseLong(studentId));
-        }
+	@Override
+	public String getView() {
+		return ORSView.MARKSHEET_LIST_VIEW;
+	}
 
-        String physics = request.getParameter("physics");
+	@Override
+	public MarksheetModel getModel() {
+		return new MarksheetModel();
+	}
 
-        if (physics != null && !physics.trim().isEmpty()) {
-            bean.setPhysics(Integer.parseInt(physics));
-        }
-
-        String chemistry = request.getParameter("chemistry");
-
-        if (chemistry != null && !chemistry.trim().isEmpty()) {
-            bean.setChemistry(Integer.parseInt(chemistry));
-        }
-
-        String maths = request.getParameter("maths");
-
-        if (maths != null && !maths.trim().isEmpty()) {
-            bean.setMaths(Integer.parseInt(maths));
-        }
-
-        return bean;
-    }
-
-    @Override
-    protected String getView() {
-        return ORSView.MARKSHEET_LIST_VIEW;
-    }
-
-    @Override
-    protected MarksheetModel getModel() {
-        return new MarksheetModel();
-    }
 }
