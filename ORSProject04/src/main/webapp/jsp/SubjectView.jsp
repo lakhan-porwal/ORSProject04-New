@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<%@page import="in.co.rays.proj4.util.DataUtility"%>
 <%@page import="in.co.rays.proj4.util.ServletUtility"%>
 <%@page import="in.co.rays.proj4.controller.SubjectCtl"%>
 <%@page import="in.co.rays.proj4.controller.ORSView"%>
@@ -10,11 +11,15 @@
 </head>
 <body>
 
+	<jsp:useBean id="bean" class="in.co.rays.proj4.bean.SubjectBean"
+		scope="request"></jsp:useBean>
+
+
 	<%@ include file="Header.jsp"%>
 
 	<div align="center">
 
-		<h1>Add Subject</h1>
+		<h1><%=bean.getId() > 0 ? "Update Subject" : "Add Subject" %></h1>
 		<h3 style="color: red"><%=ServletUtility.getErrorMessage(request)%></h3>
 		<h3 style="color: green"><%=ServletUtility.getSuccessMessage(request)%></h3>
 		<form action="<%=ORSView.SUBJECT_CTL%>" method="post">
@@ -23,14 +28,14 @@
 
 				<tr>
 					<th>Name<span style="color: red">*</span></th>
-					<td><input type="text" name="name" value=""
+					<td><input type="text" name="name" value="<%=DataUtility.getString(bean.getName()) %>"
 						placeholder="enter subject name "></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("name", request)%></td>
 				</tr>
 
 				<tr>
 					<th>Description<span style="color: red">*</span></th>
-					<td><input type="text" name="description" value=""
+					<td><input type="text" name="description" value="<%=DataUtility.getString(bean.getDescription()) %>"
 						placeholder="enter subject description"></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("description", request)%></td>
 				</tr>
@@ -38,7 +43,7 @@
 
 				<tr>
 					<th>CourseId<span style="color: red">*</span></th>
-					<td><input type="number" name="courseId" value=""
+					<td><input type="number" name="courseId" value="<%=bean.getCourseId() %>"
 						placeholder="enter subject courseId"></td>
 
 					<td style="color: red"><%=ServletUtility.getErrorMessage("courseId", request)%>

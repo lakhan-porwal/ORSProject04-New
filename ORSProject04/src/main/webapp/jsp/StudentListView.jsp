@@ -73,6 +73,7 @@
 					<th>Email</th>
 					<th>CollegeId</th>
 					<th>CollegeName</th>
+					<th>Edit</th>
 				</tr>
 
 				<%
@@ -91,6 +92,7 @@
 					<td><%=bean.getEmail()%></td>
 					<td><%=bean.getCollegeId()%></td>
 					<td><%=bean.getCollegeName()%></td>
+					<td><a href="<%=ORSView.STUDENT_CTL + "?id=" + bean.getId()%>">Edit</a></td>
 				</tr>
 
 				<%

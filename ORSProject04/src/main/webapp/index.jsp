@@ -13,7 +13,7 @@
 		<h1>Welcome to ORS Project 04!</h1>
 
 		<h1>
-			<a href="<%=ORSView.ROLE_CTL%>">Online Result System</a>
+			<a href="<%=ORSView.WELCOME_CTL%>">Online Result System</a>
 		</h1>
 
 		<hr>

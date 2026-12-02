@@ -1,3 +1,4 @@
+<%@page import="in.co.rays.proj4.util.DataUtility"%>
 <%@page import="in.co.rays.proj4.util.ServletUtility"%>
 <%@page import="in.co.rays.proj4.controller.ORSView"%>
 
@@ -8,11 +9,14 @@
 <title>Insert title here</title>
 </head>
 <body>
+	<jsp:useBean id="bean" class="in.co.rays.proj4.bean.MarksheetBean"
+		scope="request"></jsp:useBean>
 
 	<%@ include file="Header.jsp"%>
 
 	<div align="center">
-		<h1>Add Marksheet</h1>
+
+		<h1><%=bean.getId() > 0 ? "Update Marksheet" : "Add Marksheet"%></h1>
 		<h3 style="color: red"><%=ServletUtility.getErrorMessage(request)%></h3>
 		<h3 style="color: green"><%=ServletUtility.getSuccessMessage(request)%></h3>
 
@@ -21,7 +25,8 @@
 			<table>
 
 				<th>RollNo<span style="color: red">*</span></th>
-				<td><input type="number" name="rollNo" value=""
+				<td><input type="number" name="rollNo"
+					value="<%=DataUtility.getLong(bean.getRollNo())%>"
 					placeholder="enter Marksheet RollNo"></td>
 				<td style="color: red"><%=ServletUtility.getErrorMessage("rollNo", request)%></td>
 
@@ -30,7 +35,8 @@
 				<tr>
 
 					<th>StudentId<span style="color: red">*</span></th>
-					<td><input type="text" name="studentId" value=""
+					<td><input type="text" name="studentId"
+						value="<%=bean.getStudentId()%>"
 						placeholder="enter Marksheet studentId"></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("studentId", request)%></td>
 
@@ -39,7 +45,7 @@
 				<tr>
 
 					<th>Name<span style="color: red">*</span></th>
-					<td><input type="text" name="name" value=""
+					<td><input type="text" name="name" value="<%=bean.getName()%>"
 						placeholder="enter Marksheet name"></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("name", request)%></td>
 
@@ -48,8 +54,8 @@
 				<tr>
 
 					<th>Physics<span style="color: red">*</span></th>
-					<td><input type="number" name="physics" value=""
-						placeholder="enter physics marks"></td>
+					<td><input type="number" name="physics"
+						value="<%=bean.getPhysics()%>" placeholder="enter physics marks"></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("physics", request)%></td>
 
 				</tr>
@@ -57,7 +63,8 @@
 				<tr>
 
 					<th>Chemistry<span style="color: red">*</span></th>
-					<td><input type="number" name="chemistry" value=""
+					<td><input type="number" name="chemistry"
+						value="<%=bean.getChemistry()%>"
 						placeholder="enter chemistry marks"></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("chemistry", request)%></td>
 
@@ -66,8 +73,8 @@
 				<tr>
 
 					<th>Maths<span style="color: red">*</span></th>
-					<td><input type="number" name="maths" value=""
-						placeholder="enter Maths marks"></td>
+					<td><input type="number" name="maths"
+						value="<%=bean.getMaths()%>" placeholder="enter Maths marks"></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("maths", request)%></td>
 
 				</tr>

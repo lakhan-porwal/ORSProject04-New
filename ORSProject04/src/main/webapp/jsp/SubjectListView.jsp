@@ -46,11 +46,12 @@
 					<th><input type="checkbox"
 						onclick="document.querySelectorAll('input[name=ids]').forEach(c=>c.checked=this.checked)">select
 						all</th>
-
-					<td>S No.</td>
-					<td>Name</td>
-					<td>Description</td>
-					<td>CourseId</td>
+						
+					<th>S No</th>
+					<th>Name</th>
+					<th>Description</th>
+					<th>CourseId</th>
+					<th>Edit</th>
 				</tr>
 
 				<%
@@ -66,6 +67,7 @@
 					<td><%=bean.getName()%></td>
 					<td><%=bean.getDescription()%></td>
 					<td><%=bean.getCourseId()%></td>
+					<td><a href="<%=ORSView.SUBJECT_CTL + "?id=" + bean.getId()%>">Edit</a></td>
 
 				</tr>
 

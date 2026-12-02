@@ -9,6 +9,12 @@
 
 	<%@ include file="Header.jsp"%>
 
+	<br>
+	<h1 align="Center">
+		<font size="10px" color="red">Welcome to ORS<%=isLogin ? "(" + userbean.getFirstName() + ")" : ""%>
+		</font>
+	</h1>
+
 
 </body>
 </html>

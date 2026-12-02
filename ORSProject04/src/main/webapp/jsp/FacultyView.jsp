@@ -1,3 +1,4 @@
+<%@page import="in.co.rays.proj4.util.DataUtility"%>
 <%@page import="in.co.rays.proj4.controller.ORSView"%>
 <%@page import="in.co.rays.proj4.util.ServletUtility"%>
 
@@ -9,11 +10,15 @@
 </head>
 <body>
 
+	<jsp:useBean id="bean" class="in.co.rays.proj4.bean.FacultyBean"
+		scope="request"></jsp:useBean>
+
+
 	<%@ include file="Header.jsp"%>
 
 	<div align="center">
 
-		<h1>Add Faculty</h1>
+		<h1><%=bean.getId() > 0 ? "Update Faculty" : "Add Faculty"%></h1>
 		<h3 style="color: red"><%=ServletUtility.getErrorMessage(request)%></h3>
 		<h3 style="color: green"><%=ServletUtility.getSuccessMessage(request)%></h3>
 
@@ -44,7 +49,7 @@
 				<tr>
 
 					<th>FirstName<span style="color: red">*</span></th>
-					<td><input type="text" name="firstName" value=""
+					<td><input type="text" name="firstName" value="<%=DataUtility.getString(bean.getFirstName()) %>"
 						placeholder="enter Faculty firstName"></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("firstName", request)%></td>
 
@@ -53,7 +58,7 @@
 				<tr>
 
 					<th>LastName<span style="color: red">*</span></th>
-					<td><input type="text" name="lastName" value=""
+					<td><input type="text" name="lastName" value="<%=DataUtility.getString(bean.getLastName()) %>"
 						placeholder="enter Faculty lastName"></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("lastName", request)%></td>
 
@@ -62,7 +67,7 @@
 				<tr>
 
 					<th>Email<span style="color: red">*</span></th>
-					<td><input type="email" name="email" value=""
+					<td><input type="email" name="email" value="<%=DataUtility.getString(bean.getEmail()) %>"
 						placeholder="enter Faculty email"></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("email", request)%></td>
 
@@ -71,7 +76,7 @@
 				<tr>
 
 					<th>MobileNo<span style="color: red">*</span></th>
-					<td><input type="text" name="mobileNo" value=""
+					<td><input type="text" name="mobileNo" value="<%=DataUtility.getString(bean.getMobileNo()) %>"
 						placeholder="enter Faculty mobileNo"></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("mobileNo", request)%></td>
 
@@ -80,7 +85,7 @@
 				<tr>
 
 					<th>Address<span style="color: red">*</span></th>
-					<td><input type="text" name="address" value=""
+					<td><input type="text" name="address" value="<%=DataUtility.getString(bean.getAddress()) %>"
 						placeholder="enter Faculty address"></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("address", request)%></td>
 
@@ -101,7 +106,7 @@
 				<tr>
 
 					<th>DOB<span style="color: red">*</span></th>
-					<td><input type="date" name="dob" value=""
+					<td><input type="date" name="dob" value="<%=DataUtility.getDateString(bean.getDob()) %>"
 						placeholder="enter Faculty dob"></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("dob", request)%></td>
 
