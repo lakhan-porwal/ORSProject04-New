@@ -36,7 +36,7 @@
 				<tr>
 					<th>First Name <span style="color: red">*</span></th>
 					<td><input type="text" name="firstName"
-						value="<%=DataUtility.getString(bean.getFirstName())%>"
+						value="<%=DataUtility.getStringData(bean.getFirstName())%>"
 						placeholder="Enter first name"></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("firstName", request)%>
 					</td>
@@ -45,7 +45,7 @@
 				<tr>
 					<th>Last Name <span style="color: red">*</span></th>
 					<td><input type="text" name="lastName"
-						value="<%=DataUtility.getString(bean.getLastName())%>"
+						value="<%=DataUtility.getStringData(bean.getLastName())%>"
 						placeholder="Enter last name"></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("lastName", request)%>
 					</td>
@@ -54,7 +54,7 @@
 				<tr>
 					<th>Login <span style="color: red">*</span></th>
 					<td><input type="text" name="login"
-						value="<%=DataUtility.getString(bean.getLogin())%>"
+						value="<%=DataUtility.getStringData(bean.getLogin())%>"
 						placeholder="Enter login"></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("login", request)%>
 					</td>
@@ -63,7 +63,7 @@
 				<tr>
 					<th>Password <span style="color: red">*</span></th>
 					<td><input type="password" name="password"
-						value="<%=DataUtility.getString(bean.getPassword())%>"
+						value="<%=DataUtility.getStringData(bean.getPassword())%>"
 						placeholder="Enter password"></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("password", request)%>
 					</td>
@@ -72,7 +72,7 @@
 				<tr>
 					<th>Confirm Password <span style="color: red">*</span></th>
 					<td><input type="password" name="confirmPassword"
-						value="<%=DataUtility.getString(bean.getConfirmPassword())%>"
+						value="<%=DataUtility.getStringData(bean.getConfirmPassword())%>"
 						placeholder="Confirm password"></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("confirmPassword", request)%>
 					</td>
@@ -80,7 +80,7 @@
 
 				<tr>
 					<th>Date of Birth <span style="color: red">*</span></th>
-					<td><input type="date" name="dob"> value="<%=DataUtility.getDateString(bean.getDob())%>"
+					<td><input type="date" name="dob"> value="<%=DataUtility.getStringData(bean.getDob())%>"
 					</td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("dob", request)%>
 					</td>
@@ -89,7 +89,7 @@
 				<tr>
 					<th>Mobile Number <span style="color: red">*</span></th>
 					<td><input type="text" name="mobileNo"
-						<%=DataUtility.getString(bean.getMobileNo())%>
+						<%=DataUtility.getStringData(bean.getMobileNo())%>
 						placeholder="Enter mobile number"></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("mobileNo", request)%>
 					</td>

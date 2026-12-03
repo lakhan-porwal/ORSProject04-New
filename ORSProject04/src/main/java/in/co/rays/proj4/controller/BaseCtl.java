@@ -50,7 +50,7 @@ public abstract class BaseCtl<B extends BaseBean, M extends BaseModel> extends H
 	}
 
 	// Data loaded at them time of HTML page loaded like dropdownList
-	public void preload() {
+	public void preload(HttpServletRequest request) {
 
 	}
 

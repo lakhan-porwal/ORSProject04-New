@@ -28,7 +28,7 @@
 				<tr>
 					<th>FirstName<span style="color: red">*</span></th>
 					<td><input type="text" name="firstName"
-						value="<%=DataUtility.getString(bean.getFirstName())%>"
+						value="<%=DataUtility.getStringData(bean.getFirstName())%>"
 						placeholder="enter student firstName"></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("firstName", request)%></td>
 				</tr>
@@ -36,7 +36,7 @@
 				<tr>
 					<th>LastName<span style="color: red">*</span></th>
 					<td><input type="text" name="lastName"
-						value="<%=DataUtility.getString(bean.getLastName())%>"
+						value="<%=DataUtility.getStringData(bean.getLastName())%>"
 						placeholder="enter student lastName"></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("lastName", request)%></td>
 				</tr>
@@ -52,7 +52,7 @@
 				<tr>
 					<th>MobileNo<span style="color: red">*</span></th>
 					<td><input type="number" name="mobileNo"
-						value="<%=DataUtility.getString(bean.getMobileNo())%>"
+						value="<%=DataUtility.getStringData(bean.getMobileNo())%>"
 						placeholder="enter student mobileNo"></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("mobileNo", request)%></td>
 				</tr>
@@ -60,7 +60,7 @@
 				<tr>
 					<th>Email<span style="color: red">*</span></th>
 					<td><input type="email" name="email"
-						value="<%=DataUtility.getString(bean.getEmail())%>"
+						value="<%=DataUtility.getStringData(bean.getEmail())%>"
 						placeholder="enter student email"></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("email", request)%></td>
 				</tr>
@@ -76,7 +76,7 @@
 				<tr>
 					<th>CollegeName<span style="color: red">*</span></th>
 					<td><input type="text" name="collegeName"
-						value="<%=DataUtility.getString(bean.getCollegeName())%>"
+						value="<%=DataUtility.getStringData(bean.getCollegeName())%>"
 						placeholder="enter student collegeName"></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("collegeName", request)%></td>
 				</tr>

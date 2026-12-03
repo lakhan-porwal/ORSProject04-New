@@ -8,12 +8,12 @@ import in.co.rays.proj4.util.DataValidator;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
 
-@WebServlet("/StudentCtl")
+@WebServlet("/ctl/StudentCtl")
 public class StudentCtl extends BaseCtl<StudentBean, StudentModel> {
 
 	@Override
-	public void preload() {
-		super.preload();
+	public void preload(HttpServletRequest request) {
+		super.preload(request);
 	}
 
 	@Override

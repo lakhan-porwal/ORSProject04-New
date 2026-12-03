@@ -6,12 +6,12 @@ import in.co.rays.proj4.util.DataValidator;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.annotation.WebServlet;
 
-@WebServlet("/SubjectCtl")
+@WebServlet("/ctl/SubjectCtl")
 public class SubjectCtl extends BaseCtl<SubjectBean, SubjectModel> {
 
 	@Override
-	public void preload() {
-		super.preload();
+	public void preload(HttpServletRequest request) {
+		super.preload(request);
 	}
 
 	@Override

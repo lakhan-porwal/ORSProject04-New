@@ -26,7 +26,7 @@
 
 				<th>RollNo<span style="color: red">*</span></th>
 				<td><input type="number" name="rollNo"
-					value="<%=DataUtility.getLong(bean.getRollNo())%>"
+					value="<%=DataUtility.getString(bean.getRollNo())%>"
 					placeholder="enter Marksheet RollNo"></td>
 				<td style="color: red"><%=ServletUtility.getErrorMessage("rollNo", request)%></td>
 
@@ -36,7 +36,7 @@
 
 					<th>StudentId<span style="color: red">*</span></th>
 					<td><input type="text" name="studentId"
-						value="<%=bean.getStudentId()%>"
+						value="<%=DataUtility.getStringData(bean.getStudentId())%>"
 						placeholder="enter Marksheet studentId"></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("studentId", request)%></td>
 
@@ -45,7 +45,8 @@
 				<tr>
 
 					<th>Name<span style="color: red">*</span></th>
-					<td><input type="text" name="name" value="<%=bean.getName()%>"
+					<td><input type="text" name="name"
+						value="<%=DataUtility.getStringData(bean.getName())%>"
 						placeholder="enter Marksheet name"></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("name", request)%></td>
 
@@ -55,7 +56,8 @@
 
 					<th>Physics<span style="color: red">*</span></th>
 					<td><input type="number" name="physics"
-						value="<%=bean.getPhysics()%>" placeholder="enter physics marks"></td>
+						value="<%=DataUtility.getStringData(bean.getPhysics())%>"
+						placeholder="enter physics marks"></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("physics", request)%></td>
 
 				</tr>
@@ -64,7 +66,7 @@
 
 					<th>Chemistry<span style="color: red">*</span></th>
 					<td><input type="number" name="chemistry"
-						value="<%=bean.getChemistry()%>"
+						value="<%=DataUtility.getStringData(bean.getChemistry())%>"
 						placeholder="enter chemistry marks"></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("chemistry", request)%></td>
 
@@ -74,7 +76,8 @@
 
 					<th>Maths<span style="color: red">*</span></th>
 					<td><input type="number" name="maths"
-						value="<%=bean.getMaths()%>" placeholder="enter Maths marks"></td>
+						value="<%=DataUtility.getStringData(bean.getMaths())%>"
+						placeholder="enter Maths marks"></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("maths", request)%></td>
 
 				</tr>

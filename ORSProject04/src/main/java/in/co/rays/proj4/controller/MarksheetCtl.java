@@ -6,14 +6,13 @@ import in.co.rays.proj4.util.DataValidator;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
 
-@WebServlet("/MarksheetCtl")
+@WebServlet("/ctl/MarksheetCtl")
 public class MarksheetCtl extends BaseCtl<MarksheetBean, MarksheetModel> {
 
 	@Override
-	public void preload() {
-		super.preload();
+	public void preload(HttpServletRequest request) {
+		super.preload(request);
 	}
-
 	@Override
 	public boolean validate(HttpServletRequest request) {
 

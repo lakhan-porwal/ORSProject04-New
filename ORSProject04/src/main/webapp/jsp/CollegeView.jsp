@@ -32,7 +32,7 @@
 				<tr>
 					<th>Name <span style="color: red">*</span></th>
 					<td><input type="text" name="name"
-						value="<%=DataUtility.getString(bean.getName())%>"
+						value="<%=DataUtility.getStringData(bean.getName())%>"
 						placeholder="enter college name"></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("name", request)%></td>
 				</tr>
@@ -41,7 +41,7 @@
 
 					<th>address<span style="color: red">*</span></th>
 					<td><input type="text" name="address"
-						value="<%=DataUtility.getString(bean.getAddress())%>"
+						value="<%=DataUtility.getStringData(bean.getAddress())%>"
 						placeholder="enter college address"></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("address", request)%></td>
 
@@ -51,7 +51,7 @@
 
 					<th>State<span style="color: red">*</span></th>
 					<td><input type="text" name="state"
-						value="<%=DataUtility.getString(bean.getState())%>"
+						value="<%=DataUtility.getStringData(bean.getState())%>"
 						placeholder="enter college state"></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("state", request)%></td>
 
@@ -61,7 +61,7 @@
 
 					<th>City<span style="color: red">*</span></th>
 					<td><input type="text" name="city"
-						value="<%=DataUtility.getString(bean.getCity())%>"
+						value="<%=DataUtility.getStringData(bean.getCity())%>"
 						placeholder="enter college city"></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("city", request)%></td>
 
@@ -71,7 +71,7 @@
 
 					<th>PhoneNo<span style="color: red">*</span></th>
 					<td><input type="text" name="phoneNo"
-						value="<%=DataUtility.getString(bean.getPhoneNo())%>"
+						value="<%=DataUtility.getStringData(bean.getPhoneNo())%>"
 						placeholder="enter college PhoneNo"></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("phoneNo", request)%></td>
 

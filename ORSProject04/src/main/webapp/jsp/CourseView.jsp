@@ -27,7 +27,7 @@
 				<tr>
 					<th>Name<span style="color: red">*</span></th>
 					<td><input type="text" name="name"
-						value="<%=DataUtility.getString(bean.getName())%>"
+						value="<%=DataUtility.getStringData(bean.getName())%>"
 						placeholder="enter course name "></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("name", request)%></td>
 				</tr>
@@ -35,7 +35,7 @@
 				<tr>
 					<th>Description<span style="color: red">*</span></th>
 					<td><input type="text" name="description"
-						value="<%=DataUtility.getString(bean.getDescription()) %>"
+						value="<%=DataUtility.getStringData(bean.getDescription()) %>"
 						placeholder="enter course description"></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("description", request)%></td>
 				</tr>
@@ -43,7 +43,7 @@
 				<tr>
 					<th>Duration<span style="color: red">*</span></th>
 					<td><input type="text" name="duration"
-						value="<%=DataUtility.getString(bean.getDuration()) %>"
+						value="<%=DataUtility.getStringData(bean.getDuration()) %>"
 						placeholder="enter course duration"></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("duration", request)%></td>
 				</tr>

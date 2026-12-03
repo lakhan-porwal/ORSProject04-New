@@ -5,7 +5,7 @@ import in.co.rays.proj4.model.CourseModel;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
 
-@WebServlet("/CourseListCtl")
+@WebServlet("/ctl/CourseListCtl")
 public class CourseListCtl extends BaseListCtl<CourseBean, CourseModel> {
 
 	@Override

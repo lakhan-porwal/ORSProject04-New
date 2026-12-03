@@ -6,14 +6,8 @@ import in.co.rays.proj4.util.DataValidator;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
 
-@WebServlet("/CourseCtl")
+@WebServlet("/ctl/CourseCtl")
 public class CourseCtl extends BaseCtl<CourseBean, CourseModel> {
-
-	@Override
-	public void preload() {
-		super.preload();
-
-	}
 
 	@Override
 	public boolean validate(HttpServletRequest request) {
