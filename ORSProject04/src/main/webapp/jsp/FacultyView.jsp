@@ -1,3 +1,7 @@
+<%@page import="in.co.rays.proj4.util.HTMLUtility"%>
+<%@page import="java.util.HashMap"%>
+<%@page import="in.co.rays.proj4.bean.CollegeBean"%>
+<%@page import="java.util.List"%>
 <%@page import="in.co.rays.proj4.util.DataUtility"%>
 <%@page import="in.co.rays.proj4.controller.ORSView"%>
 <%@page import="in.co.rays.proj4.util.ServletUtility"%>
@@ -9,6 +13,15 @@
 <title>Insert title here</title>
 </head>
 <body>
+
+	<%
+	List<CollegeBean> collegeList = (List<CollegeBean>) request.getAttribute("collegeList");
+
+	HashMap<String, String> map = new HashMap<String, String>();
+	map.put("Male", "Male");
+	map.put("Female", "Female");
+	map.put("Others", "Others");
+	%>
 
 	<jsp:useBean id="bean" class="in.co.rays.proj4.bean.FacultyBean"
 		scope="request"></jsp:useBean>
@@ -28,20 +41,7 @@
 
 				<tr>
 					<th>College Name<span style="color: red">*</span></th>
-					<td><select name="collegeId">
-							<option value="">-- Select College --</option>
-							<option value="1">Rays Technologies</option>
-							<option value="2">IPS Academy</option>
-							<option value="3">Medicaps University</option>
-							<option value="4">Acropolis Institute</option>
-							<option value="5">IET DAVV</option>
-							<option value="6">SAGE University</option>
-							<option value="7">Prestige Institute</option>
-							<option value="8">Chameli Devi Group</option>
-							<option value="9">Oriental University</option>
-							<option value="10">Malwa Institute</option>
-							<option value="11">Rays Technologies Updated</option>
-					</select></td>
+					<td><%=HTMLUtility.getList("collegeName", DataUtility.getStringData(bean.getCollegeName()), collegeList)%></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("collegeId", request)%>
 					</td>
 				</tr>
@@ -98,12 +98,7 @@
 
 				<tr>
 					<th>Gender<span style="color: red">*</span></th>
-					<td><select name="gender">
-							<option value="">-- Select Gender --</option>
-							<option value="Male">Male</option>
-							<option value="Female">Female</option>
-							<option value="Other">Other</option>
-					</select></td>
+					<td><%=HTMLUtility.getList("gender", DataUtility.getStringData(bean.getGender()), map)%></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("gender", request)%>
 					</td>
 				</tr>

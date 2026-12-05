@@ -1,8 +1,11 @@
 package in.co.rays.proj4.controller;
 
 import java.sql.Date;
+import java.util.List;
 
+import in.co.rays.proj4.bean.CollegeBean;
 import in.co.rays.proj4.bean.FacultyBean;
+import in.co.rays.proj4.model.CollegeModel;
 import in.co.rays.proj4.model.FacultyModel;
 import in.co.rays.proj4.util.DataValidator;
 import jakarta.servlet.annotation.WebServlet;
@@ -13,7 +16,12 @@ public class FacultyCtl extends BaseCtl<FacultyBean, FacultyModel> {
 
 	@Override
 	public void preload(HttpServletRequest request) {
-		super.preload(request);
+
+		CollegeModel cmodel = new CollegeModel();
+
+		List<CollegeBean> collegeList = cmodel.search(null, 0, 0);
+
+		request.setAttribute("collegeList", collegeList);
 	}
 
 	@Override

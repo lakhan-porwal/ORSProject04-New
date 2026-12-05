@@ -1,3 +1,5 @@
+<%@page import="in.co.rays.proj4.util.HTMLUtility"%>
+<%@page import="java.util.HashMap"%>
 <%@page import="in.co.rays.proj4.util.ServletUtility"%>
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
@@ -8,6 +10,14 @@
 <title>Insert title here</title>
 </head>
 <body>
+
+	<%
+	HashMap<String, String> map = new HashMap<String, String>();
+	map.put("Male", "Male");
+	map.put("Female", "Female");
+	map.put("Others", "Others");
+	%>
+
 
 
 	<%@ include file="Header.jsp"%>
@@ -85,12 +95,7 @@
 
 				<tr>
 					<th>Gender <span style="color: red">*</span></th>
-					<td><select name="gender">
-							<option value="">Select Gender</option>
-							<option value="Male">Male</option>
-							<option value="Female">Female</option>
-							<option value="Other">Other</option>
-					</select></td>
+					<td><%=HTMLUtility.getList("gender", "", map)%></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("gender", request)%>
 					</td>
 				</tr>

@@ -1,4 +1,3 @@
-
 package in.co.rays.proj4.model;
 
 import java.sql.Connection;
@@ -12,115 +11,115 @@ import in.co.rays.proj4.util.JDBCDataSource;
 
 public class RoleModel extends BaseModel<RoleBean> {
 
-    public long add(RoleBean bean)
-            throws ApplicationException, DuplicateRecordException {
+	public long add(RoleBean bean) throws ApplicationException, DuplicateRecordException {
 
-        Connection conn = null;
-        PreparedStatement pstmt = null;
-        ResultSet rs = null;
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
 
-        long pk = 0;
-        
-        RoleBean existBean = findByName(bean.getName());
-        
-        if(existBean != null) {
-        	throw new DuplicateRecordException("Role name already exist");
-        }
+		long pk = 0;
 
-        try {
-            conn = JDBCDataSource.getConnection();
+		RoleBean existBean = findByName(bean.getName());
 
-            pk = nextPK();
+		if (existBean != null) {
+			throw new DuplicateRecordException("Role name already exist");
+		}
 
-            pstmt = conn.prepareStatement(
-                "INSERT INTO ST_ROLE "
-                + "(ID, NAME, DESCRIPTION, CREATED_BY, MODIFIED_BY, CREATED_DATETIME, MODIFIED_DATETIME) "
-                + "VALUES (?, ?, ?, ?, ?, ?, ?)");
+		try {
+			conn = JDBCDataSource.getConnection();
 
-            pstmt.setLong(1, pk);
-            pstmt.setString(2, bean.getName());
-            pstmt.setString(3, bean.getDescription());
-            pstmt.setString(4, bean.getCreatedBy());
-            pstmt.setString(5, bean.getModifiedBy());
-            pstmt.setTimestamp(6, bean.getCreatedDateTime());
-            pstmt.setTimestamp(7, bean.getModifiedDateTime());
+			pk = nextPK();
 
-            pstmt.executeUpdate();
+			pstmt = conn.prepareStatement("INSERT INTO ST_ROLE "
+					+ "(ID, NAME, DESCRIPTION, CREATED_BY, MODIFIED_BY, CREATED_DATETIME, MODIFIED_DATETIME) "
+					+ "VALUES (?, ?, ?, ?, ?, ?, ?)");
 
-        } catch (Exception e) {
-            throw new ApplicationException("Exception in adding Role: " + e.getMessage());
-        } finally {
-            JDBCDataSource.closeConnection(conn);
-        }
+			pstmt.setLong(1, pk);
+			pstmt.setString(2, bean.getName());
+			pstmt.setString(3, bean.getDescription());
+			pstmt.setString(4, bean.getCreatedBy());
+			pstmt.setString(5, bean.getModifiedBy());
+			pstmt.setTimestamp(6, bean.getCreatedDateTime());
+			pstmt.setTimestamp(7, bean.getModifiedDateTime());
 
-        return pk;
-    }
+			pstmt.executeUpdate();
 
-    public void update(RoleBean bean)
-            throws ApplicationException, DuplicateRecordException {
+		} catch (Exception e) {
+			throw new ApplicationException("Exception in adding Role: " + e.getMessage());
+		} finally {
+			JDBCDataSource.closeConnection(conn);
+		}
 
-        Connection conn = null;
-        PreparedStatement pstmt = null;
+		return pk;
+	}
 
-        RoleBean existBean = findByName(bean.getName());
+	public void update(RoleBean bean) throws ApplicationException, DuplicateRecordException {
 
-        if (existBean != null && existBean.getId() != bean.getId()) {
-            throw new DuplicateRecordException("Role already exists");
-        }
+		Connection conn = null;
+		PreparedStatement pstmt = null;
 
-        try {
-            conn = JDBCDataSource.getConnection();
+		RoleBean existBean = findByName(bean.getName());
 
-            pstmt = conn.prepareStatement(
-                "UPDATE ST_ROLE SET NAME=?, DESCRIPTION=?, "
-                + "MODIFIED_BY=?, MODIFIED_DATETIME=? WHERE ID=?");
+		if (existBean != null && existBean.getId() != bean.getId()) {
+			throw new DuplicateRecordException("Role already exists");
+		}
 
-            pstmt.setString(1, bean.getName());
-            pstmt.setString(2, bean.getDescription());
-            pstmt.setString(3, bean.getModifiedBy());
-            pstmt.setTimestamp(4, bean.getModifiedDateTime());
-            pstmt.setLong(5, bean.getId());
+		try {
+			conn = JDBCDataSource.getConnection();
 
-            pstmt.executeUpdate();
+			pstmt = conn.prepareStatement(
+					"UPDATE ST_ROLE SET NAME=?, DESCRIPTION=?, " + "MODIFIED_BY=?, MODIFIED_DATETIME=? WHERE ID=?");
 
-        } catch (Exception e) {
-            throw new ApplicationException("Exception in updating Role: " + e.getMessage());
-        } finally {
-            JDBCDataSource.closeConnection(conn);
-        }
-    }
+			pstmt.setString(1, bean.getName());
+			pstmt.setString(2, bean.getDescription());
+			pstmt.setString(3, bean.getModifiedBy());
+			pstmt.setTimestamp(4, bean.getModifiedDateTime());
+			pstmt.setLong(5, bean.getId());
 
-    public RoleBean findByName(String name) {
-        return findByUniqueColumn("NAME", name);
-    }
+			pstmt.executeUpdate();
 
-    @Override
-    public String getWhereClause(RoleBean bean) {
+		} catch (Exception e) {
+			throw new ApplicationException("Exception in updating Role: " + e.getMessage());
+		} finally {
+			JDBCDataSource.closeConnection(conn);
+		}
+	}
 
-        StringBuffer sql = new StringBuffer();
+	public RoleBean findByName(String name) {
+		return findByUniqueColumn("NAME", name);
+	}
 
-        if (bean.getId() > 0) {
-            sql.append(" AND ID = " + bean.getId());
-        }
+	@Override
+	public String getWhereClause(RoleBean bean) {
 
-        if (bean.getName() != null && bean.getName().length() > 0) {
-            sql.append(" AND NAME LIKE '" + bean.getName() + "%'");
-        }
+		StringBuffer sql = new StringBuffer();
 
-        if (bean.getDescription() != null && bean.getDescription().length() > 0) {
-            sql.append(" AND DESCRIPTION LIKE '" + bean.getDescription() + "%'");
-        }
+		if (bean == null) {
+			return sql.toString();
+		}
 
-        return sql.toString();
-    }
+		if (bean.getId() > 0) {
+			sql.append(" AND ID = " + bean.getId());
+		}
 
-    @Override
-    public String getTable() {
-        return "ST_ROLE";
-    }
+		if (bean.getName() != null && bean.getName().length() > 0) {
+			sql.append(" AND NAME LIKE '" + bean.getName() + "%'");
+		}
 
-    @Override
-    public RoleBean getBean() {
-        return new RoleBean();
-    }
+		if (bean.getDescription() != null && bean.getDescription().length() > 0) {
+			sql.append(" AND DESCRIPTION LIKE '" + bean.getDescription() + "%'");
+		}
+
+		return sql.toString();
+	}
+
+	@Override
+	public String getTable() {
+		return "ST_ROLE";
+	}
+
+	@Override
+	public RoleBean getBean() {
+		return new RoleBean();
+	}
 }

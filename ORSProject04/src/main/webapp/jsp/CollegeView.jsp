@@ -16,7 +16,6 @@
 	<%@ include file="Header.jsp"%>
 
 	<div align="center">
-		<h1>Add College</h1>
 
 		<h1><%=bean.getId() > 0 ? "Update College" : "Add College"%></h1>
 

@@ -46,7 +46,7 @@
 					<th><input type="checkbox"
 						onclick="document.querySelectorAll('input[name=ids]').forEach(c=>c.checked=this.checked)">select
 						all</th>
-						
+
 					<th>S No</th>
 					<th>Name</th>
 					<th>Description</th>
@@ -59,7 +59,7 @@
 					SubjectBean bean = it.next();
 				%>
 
-				<tr>
+				<tr align="center">
 					<td><input type="checkbox" name="ids"
 						value="<%=bean.getId()%>"></td>
 

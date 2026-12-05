@@ -1,6 +1,10 @@
 package in.co.rays.proj4.controller;
 
+import java.util.List;
+
+import in.co.rays.proj4.bean.RoleBean;
 import in.co.rays.proj4.bean.UserBean;
+import in.co.rays.proj4.model.RoleModel;
 import in.co.rays.proj4.model.UserModel;
 import in.co.rays.proj4.util.DataValidator;
 import in.co.rays.proj4.util.DataUtility;
@@ -12,7 +16,13 @@ public class UserCtl extends BaseCtl<UserBean, UserModel> {
 
 	@Override
 	public void preload(HttpServletRequest request) {
-		super.preload(request);
+
+		RoleModel rmodel = new RoleModel();
+
+		List<RoleBean> roleList = rmodel.search(null, 0, 0);
+
+		request.setAttribute("roleList", roleList);
+
 	}
 
 	@Override
@@ -72,6 +82,8 @@ public class UserCtl extends BaseCtl<UserBean, UserModel> {
 	public UserBean populateBean(HttpServletRequest request) {
 
 		UserBean bean = new UserBean();
+
+		bean.setId(DataUtility.getLong(request.getParameter("id")));
 
 		bean.setFirstName(request.getParameter("firstName"));
 		bean.setLastName(request.getParameter("lastName"));

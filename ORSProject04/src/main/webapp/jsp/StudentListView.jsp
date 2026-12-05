@@ -81,7 +81,7 @@
 					StudentBean bean = it.next();
 				%>
 
-				<tr>
+				<tr align="center">
 					<td><input type="checkbox" name="ids"
 						value="<%=bean.getId()%>"></td>
 					<td><%=index++%></td>

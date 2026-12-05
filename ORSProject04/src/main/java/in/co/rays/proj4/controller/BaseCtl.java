@@ -105,11 +105,24 @@ public abstract class BaseCtl<B extends BaseBean, M extends BaseModel> extends H
 		M model = getModel();
 		B bean = populateBean(request);
 
+		// Preserve bean data in request
+		ServletUtility.setBean(bean, request);
+
 		try {
 
-			model.add(bean);
+			// Check whether record is new or existing
+			if (bean.getId() > 0) {
 
-			ServletUtility.setSuccessMessage("Record saved Successfully", request);
+				model.update(bean);
+
+				ServletUtility.setSuccessMessage("Record updated Successfully", request);
+
+			} else {
+
+				model.add(bean);
+
+				ServletUtility.setSuccessMessage("Record saved Successfully", request);
+			}
 
 		} catch (DuplicateRecordException e) {
 
@@ -128,6 +141,8 @@ public abstract class BaseCtl<B extends BaseBean, M extends BaseModel> extends H
 	@Override
 	protected void service(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
+
+		preload(request);
 
 		if (request.getMethod().equalsIgnoreCase("POST")) {
 			if (validate(request) == false) {
