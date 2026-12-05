@@ -1,7 +1,12 @@
 package in.co.rays.proj4.controller;
 
+import java.util.List;
+
 import in.co.rays.proj4.bean.MarksheetBean;
+import in.co.rays.proj4.bean.StudentBean;
 import in.co.rays.proj4.model.MarksheetModel;
+import in.co.rays.proj4.model.StudentModel;
+import in.co.rays.proj4.util.DataUtility;
 import in.co.rays.proj4.util.DataValidator;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -11,8 +16,15 @@ public class MarksheetCtl extends BaseCtl<MarksheetBean, MarksheetModel> {
 
 	@Override
 	public void preload(HttpServletRequest request) {
-		super.preload(request);
+
+		StudentModel smodel = new StudentModel();
+
+		List<StudentBean> studentList = smodel.search(null, 0, 0);
+
+		request.setAttribute("studentList", studentList);
+
 	}
+
 	@Override
 	public boolean validate(HttpServletRequest request) {
 
@@ -50,7 +62,8 @@ public class MarksheetCtl extends BaseCtl<MarksheetBean, MarksheetModel> {
 	public MarksheetBean populateBean(HttpServletRequest request) {
 
 		MarksheetBean bean = new MarksheetBean();
-
+		
+		bean.setId(DataUtility.getLong(request.getParameter("id")));
 		bean.setRollNo(request.getParameter("rollNo"));
 		bean.setStudentId(Long.parseLong(request.getParameter("studentId")));
 		bean.setName(request.getParameter("name"));

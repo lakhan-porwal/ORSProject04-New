@@ -1,4 +1,7 @@
 <!DOCTYPE html>
+<%@page import="in.co.rays.proj4.util.HTMLUtility"%>
+<%@page import="in.co.rays.proj4.bean.CollegeBean"%>
+<%@page import="java.util.List"%>
 <%@page import="in.co.rays.proj4.util.DataUtility"%>
 <%@page import="in.co.rays.proj4.util.ServletUtility"%>
 <html>
@@ -7,6 +10,10 @@
 <title>Insert title here</title>
 </head>
 <body>
+
+	<%
+	List<CollegeBean> collegeList = (List<CollegeBean>) request.getAttribute("collegeList");
+	%>
 
 	<jsp:useBean id="bean" class="in.co.rays.proj4.bean.StudentBean"
 		scope="request"></jsp:useBean>
@@ -22,6 +29,7 @@
 
 
 		<form action="<%=ORSView.STUDENT_CTL%>" method="post">
+			<input type="hidden" name="id" value="<%=bean.getId()%>">
 
 			<table>
 
@@ -66,18 +74,14 @@
 				</tr>
 
 				<tr>
-					<th>CollegeId<span style="color: red">*</span></th>
-					<td><input type="text" name="collegeId"
-						value="<%=bean.getCollegeId()%>"
-						placeholder="enter student collegeId"></td>
-					<td style="color: red"><%=ServletUtility.getErrorMessage("collegeId", request)%></td>
+					<th>CollegeId</th>
+					<td><%=HTMLUtility.getList("collegeId", DataUtility.getStringData(bean.getCollegeId()), collegeList)%></td>
+					<td style="color: red"><%=ServletUtility.getErrorMessage("collegeId", request)%>
+					</td>
 				</tr>
-
 				<tr>
 					<th>CollegeName<span style="color: red">*</span></th>
-					<td><input type="text" name="collegeName"
-						value="<%=DataUtility.getStringData(bean.getCollegeName())%>"
-						placeholder="enter student collegeName"></td>
+					<td><%=HTMLUtility.getList("collegeName", DataUtility.getStringData(bean.getCollegeName()), collegeList)%></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("collegeName", request)%></td>
 				</tr>
 

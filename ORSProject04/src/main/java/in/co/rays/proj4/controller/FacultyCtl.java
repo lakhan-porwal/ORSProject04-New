@@ -1,12 +1,12 @@
 package in.co.rays.proj4.controller;
 
-import java.sql.Date;
 import java.util.List;
 
 import in.co.rays.proj4.bean.CollegeBean;
 import in.co.rays.proj4.bean.FacultyBean;
 import in.co.rays.proj4.model.CollegeModel;
 import in.co.rays.proj4.model.FacultyModel;
+import in.co.rays.proj4.util.DataUtility;
 import in.co.rays.proj4.util.DataValidator;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -76,15 +76,23 @@ public class FacultyCtl extends BaseCtl<FacultyBean, FacultyModel> {
 	public FacultyBean populateBean(HttpServletRequest request) {
 
 		FacultyBean bean = new FacultyBean();
+		
+		
+		bean.setCollegeId(DataUtility.getLong(request.getParameter("collegeId")));
 
-		bean.setCollegeId(Long.parseLong(request.getParameter("collegeId")));
-		bean.setFirstName(request.getParameter("firstName"));
-		bean.setLastName(request.getParameter("lastName"));
-		bean.setEmail(request.getParameter("email"));
-		bean.setMobileNo(request.getParameter("mobileNo"));
-		bean.setAddress(request.getParameter("address"));
-		bean.setGender(request.getParameter("gender"));
-		bean.setDob(Date.valueOf(request.getParameter("dob")));
+		bean.setFirstName(DataUtility.getString(request.getParameter("firstName")));
+
+		bean.setLastName(DataUtility.getString(request.getParameter("lastName")));
+
+		bean.setEmail(DataUtility.getString(request.getParameter("email")));
+
+		bean.setMobileNo(DataUtility.getString(request.getParameter("mobileNo")));
+
+		bean.setAddress(DataUtility.getString(request.getParameter("address")));
+
+		bean.setGender(DataUtility.getString(request.getParameter("gender")));
+
+		bean.setDob(DataUtility.getDate(request.getParameter("dob")));
 
 		return bean;
 	}

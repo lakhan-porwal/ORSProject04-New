@@ -1,3 +1,6 @@
+<%@page import="in.co.rays.proj4.util.HTMLUtility"%>
+<%@page import="in.co.rays.proj4.bean.StudentBean"%>
+<%@page import="java.util.List"%>
 <%@page import="in.co.rays.proj4.util.DataUtility"%>
 <%@page import="in.co.rays.proj4.util.ServletUtility"%>
 <%@page import="in.co.rays.proj4.controller.ORSView"%>
@@ -9,6 +12,11 @@
 <title>Insert title here</title>
 </head>
 <body>
+
+
+	<%
+	List<StudentBean> studentList = (List<StudentBean>) request.getAttribute("studentList");
+	%>
 	<jsp:useBean id="bean" class="in.co.rays.proj4.bean.MarksheetBean"
 		scope="request"></jsp:useBean>
 
@@ -21,6 +29,7 @@
 		<h3 style="color: green"><%=ServletUtility.getSuccessMessage(request)%></h3>
 
 		<form action="<%=ORSView.MARKSHEET_CTL%>" method="post">
+			<input type="hidden" name="id" value="<%=bean.getId()%>">
 
 			<table>
 
@@ -35,9 +44,7 @@
 				<tr>
 
 					<th>StudentId<span style="color: red">*</span></th>
-					<td><input type="text" name="studentId"
-						value="<%=DataUtility.getStringData(bean.getStudentId())%>"
-						placeholder="enter Marksheet studentId"></td>
+					<td><%=HTMLUtility.getList("studentId", DataUtility.getStringData(bean.getStudentId()), studentList)%></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("studentId", request)%></td>
 
 				</tr>
