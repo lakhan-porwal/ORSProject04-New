@@ -62,6 +62,10 @@
 	<a href="<%=ORSView.USER_CTL%>">Add User</a> |
 	<a href="<%=ORSView.USER_LIST_CTL%>">User List</a> |
 
+	<!-- Library -->
+	<a href="<%=ORSView.LIBRARY_CTL%>">Add Library</a> |
+	<a href="<%=ORSView.LIBRARY_LIST_CTL%>">Library List</a> |
+
 	<!-- Logout -->
 	<a href="<%=ORSView.LOGIN_CTL + "?operation=logout"%>">Logout</a>
 

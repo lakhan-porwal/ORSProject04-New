@@ -68,6 +68,11 @@ public interface ORSView {
 	public String FACULTY_CTL = APP_CONTEXT + "/ctl/FacultyCtl";
 	public String FACULTY_LIST_CTL = APP_CONTEXT + "/ctl/FacultyListCtl";
 
+	public String LIBRARY_VIEW = PAGE_FOLDER + "/LibraryView.jsp";
+	public String LIBRARY_LIST_VIEW = PAGE_FOLDER + "/LibraryListView.jsp";
+	public String LIBRARY_CTL = APP_CONTEXT + "/ctl/LibraryCtl";
+	public String LIBRARY_LIST_CTL = APP_CONTEXT + "/ctl/LibraryListCtl";
+
 	public String STUDENT_REPORT_CTL = APP_CONTEXT + "/ctl/StudentReportCtl";
 	public String COLLEGE_REPORT_CTL = APP_CONTEXT + "/ctl/CollegeReportCtl";
 	public String USER_REPORT_CTL = APP_CONTEXT + "/ctl/UserReportCtl";
