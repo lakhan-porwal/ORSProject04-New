@@ -70,13 +70,20 @@ public class StudentCtl extends BaseCtl<StudentBean, StudentModel> {
 		StudentBean bean = new StudentBean();
 
 		bean.setId(DataUtility.getLong(request.getParameter("id")));
-		bean.setFirstName(request.getParameter("firstName"));
-		bean.setLastName(request.getParameter("lastName"));
-		bean.setDob(Date.valueOf(request.getParameter("dob")));
-		bean.setMobileNo(request.getParameter("mobileNo"));
-		bean.setEmail(request.getParameter("email"));
-		bean.setCollegeId(Long.parseLong(request.getParameter("collegeId")));
-		bean.setCollegeName(request.getParameter("collegeName"));
+
+		bean.setFirstName(DataUtility.getString(request.getParameter("firstName")));
+
+		bean.setLastName(DataUtility.getString(request.getParameter("lastName")));
+
+		bean.setDob(DataUtility.getDate(request.getParameter("dob")));
+
+		bean.setMobileNo(DataUtility.getString(request.getParameter("mobileNo")));
+
+		bean.setEmail(DataUtility.getString(request.getParameter("email")));
+
+		bean.setCollegeId(DataUtility.getLong(request.getParameter("collegeId")));
+
+		bean.setCollegeName(DataUtility.getString(request.getParameter("collegeName")));
 
 		return bean;
 	}

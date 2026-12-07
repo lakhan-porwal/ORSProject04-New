@@ -50,6 +50,7 @@ public class LibraryCtl extends BaseCtl<LibraryBean, LibraryModel> {
 		LibraryBean bean = new LibraryBean();
 
 		bean.setId(DataUtility.getLong(request.getParameter("id")));
+		
 		bean.setLibraryName(DataUtility.getString(request.getParameter("libraryName")));
 
 		bean.setAddress(DataUtility.getString(request.getParameter("address")));

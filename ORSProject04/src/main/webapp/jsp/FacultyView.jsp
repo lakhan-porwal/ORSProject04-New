@@ -36,6 +36,7 @@
 		<h3 style="color: green"><%=ServletUtility.getSuccessMessage(request)%></h3>
 
 		<form action="<%=ORSView.FACULTY_CTL%>" method="post">
+			<input type="hidden" name="id" value="<%=bean.getId()%>">
 
 			<table>
 

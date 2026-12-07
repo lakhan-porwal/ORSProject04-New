@@ -14,12 +14,20 @@ public class StudentListCtl extends BaseListCtl<StudentBean, StudentModel> {
 
 		StudentBean bean = new StudentBean();
 
-		bean.setCollegeId(DataUtility.getLong(request.getParameter("collegeId")));
+		bean.setId(DataUtility.getLong(request.getParameter("id")));
+
 		bean.setFirstName(DataUtility.getString(request.getParameter("firstName")));
+
 		bean.setLastName(DataUtility.getString(request.getParameter("lastName")));
-		bean.setDob(DataUtility.getDate(request.getParameter("dateOfBirth")));
+
+		bean.setDob(DataUtility.getDate(request.getParameter("dob")));
+
 		bean.setMobileNo(DataUtility.getString(request.getParameter("mobileNo")));
+
 		bean.setEmail(DataUtility.getString(request.getParameter("email")));
+
+		bean.setCollegeId(DataUtility.getLong(request.getParameter("collegeId")));
+
 		bean.setCollegeName(DataUtility.getString(request.getParameter("collegeName")));
 
 		return bean;

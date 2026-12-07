@@ -25,6 +25,7 @@
 
 
 		<form action="<%=ORSView.COLLEGE_CTL%>" method="post">
+			<input type="hidden" name="id" value="<%=bean.getId()%>">
 
 			<table>
 

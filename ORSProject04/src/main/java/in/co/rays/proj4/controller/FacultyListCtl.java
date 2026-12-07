@@ -14,14 +14,22 @@ public class FacultyListCtl extends BaseListCtl<FacultyBean, FacultyModel> {
 
 		FacultyBean bean = new FacultyBean();
 
-		bean.setCollegeId(DataUtility.getInt(request.getParameter("collegeId")));
-		bean.setCollegeName(DataUtility.getString(request.getParameter("collegeName")));
+		bean.setId(DataUtility.getLong(request.getParameter("id")));
+
+		bean.setCollegeId(DataUtility.getLong(request.getParameter("collegeId")));
+
 		bean.setFirstName(DataUtility.getString(request.getParameter("firstName")));
+
 		bean.setLastName(DataUtility.getString(request.getParameter("lastName")));
+
 		bean.setEmail(DataUtility.getString(request.getParameter("email")));
+
 		bean.setMobileNo(DataUtility.getString(request.getParameter("mobileNo")));
+
 		bean.setAddress(DataUtility.getString(request.getParameter("address")));
+
 		bean.setGender(DataUtility.getString(request.getParameter("gender")));
+
 		bean.setDob(DataUtility.getDate(request.getParameter("dob")));
 
 		return bean;

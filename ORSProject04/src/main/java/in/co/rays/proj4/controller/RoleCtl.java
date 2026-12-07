@@ -10,7 +10,6 @@ import jakarta.servlet.http.HttpServletRequest;
 @WebServlet("/ctl/RoleCtl")
 public class RoleCtl extends BaseCtl<RoleBean, RoleModel> {
 
-
 	@Override
 	public boolean validate(HttpServletRequest request) {
 
@@ -34,8 +33,10 @@ public class RoleCtl extends BaseCtl<RoleBean, RoleModel> {
 		RoleBean bean = new RoleBean();
 
 		bean.setId(DataUtility.getLong(request.getParameter("id")));
-		bean.setName(request.getParameter("name"));
-		bean.setDescription(request.getParameter("description"));
+
+		bean.setName(DataUtility.getString(request.getParameter("name")));
+
+		bean.setDescription(DataUtility.getString(request.getParameter("description")));
 
 		return bean;
 	}

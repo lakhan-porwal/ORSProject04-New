@@ -2,6 +2,7 @@ package in.co.rays.proj4.controller;
 
 import in.co.rays.proj4.bean.RoleBean;
 import in.co.rays.proj4.model.RoleModel;
+import in.co.rays.proj4.util.DataUtility;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
 
@@ -13,8 +14,11 @@ public class RoleListCtl extends BaseListCtl<RoleBean, RoleModel> {
 
 		RoleBean bean = new RoleBean();
 
-		bean.setName(request.getParameter("name"));
-		bean.setDescription(request.getParameter("description"));
+		bean.setId(DataUtility.getLong(request.getParameter("id")));
+
+		bean.setName(DataUtility.getString(request.getParameter("name")));
+
+		bean.setDescription(DataUtility.getString(request.getParameter("description")));
 
 		return bean;
 	}

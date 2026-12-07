@@ -62,14 +62,20 @@ public class MarksheetCtl extends BaseCtl<MarksheetBean, MarksheetModel> {
 	public MarksheetBean populateBean(HttpServletRequest request) {
 
 		MarksheetBean bean = new MarksheetBean();
-		
+
 		bean.setId(DataUtility.getLong(request.getParameter("id")));
-		bean.setRollNo(request.getParameter("rollNo"));
-		bean.setStudentId(Long.parseLong(request.getParameter("studentId")));
-		bean.setName(request.getParameter("name"));
-		bean.setPhysics(Integer.parseInt(request.getParameter("physics")));
-		bean.setChemistry(Integer.parseInt(request.getParameter("chemistry")));
-		bean.setMaths(Integer.parseInt(request.getParameter("maths")));
+
+		bean.setRollNo(DataUtility.getString(request.getParameter("rollNo")));
+
+		bean.setStudentId(DataUtility.getLong(request.getParameter("studentId")));
+
+		bean.setName(DataUtility.getString(request.getParameter("name")));
+
+		bean.setPhysics(DataUtility.getInt(request.getParameter("physics")));
+
+		bean.setChemistry(DataUtility.getInt(request.getParameter("chemistry")));
+
+		bean.setMaths(DataUtility.getInt(request.getParameter("maths")));
 
 		return bean;
 	}

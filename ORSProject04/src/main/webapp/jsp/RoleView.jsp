@@ -20,7 +20,9 @@
 		<h1><%=bean.getId() > 0 ? "Update Role" : "Add Role"%></h1>
 		<h3 style="color: red"><%=ServletUtility.getErrorMessage(request)%></h3>
 		<h3 style="color: green"><%=ServletUtility.getSuccessMessage(request)%></h3>
+		
 		<form action="<%=ORSView.ROLE_CTL%>" method="post">
+			<input type="hidden" name="id" value="<%=bean.getId()%>">
 
 			<table>
 
