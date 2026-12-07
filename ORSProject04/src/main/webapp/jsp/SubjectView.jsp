@@ -1,4 +1,7 @@
 <!DOCTYPE html>
+<%@page import="in.co.rays.proj4.util.HTMLUtility"%>
+<%@page import="in.co.rays.proj4.bean.CourseBean"%>
+<%@page import="java.util.List"%>
 <%@page import="in.co.rays.proj4.util.DataUtility"%>
 <%@page import="in.co.rays.proj4.util.ServletUtility"%>
 <%@page import="in.co.rays.proj4.controller.SubjectCtl"%>
@@ -10,6 +13,10 @@
 <title>Insert title here</title>
 </head>
 <body>
+
+	<%
+	List<CourseBean> courseList = (List<CourseBean>) request.getAttribute("courseList");
+	%>
 
 	<jsp:useBean id="bean" class="in.co.rays.proj4.bean.SubjectBean"
 		scope="request"></jsp:useBean>
@@ -47,9 +54,7 @@
 
 				<tr>
 					<th>CourseId<span style="color: red">*</span></th>
-					<td><input type="number" name="courseId"
-						value="<%=DataUtility.getStringData(bean.getCourseId())%>"
-						placeholder="enter subject courseId"></td>
+					<td><%=HTMLUtility.getList("courseId", DataUtility.getStringData(bean.getCourseId()), courseList)%></td>
 
 					<td style="color: red"><%=ServletUtility.getErrorMessage("courseId", request)%>
 					</td>

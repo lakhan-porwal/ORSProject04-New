@@ -1,6 +1,10 @@
 package in.co.rays.proj4.controller;
 
+import java.util.List;
+
+import in.co.rays.proj4.bean.CourseBean;
 import in.co.rays.proj4.bean.SubjectBean;
+import in.co.rays.proj4.model.CourseModel;
 import in.co.rays.proj4.model.SubjectModel;
 import in.co.rays.proj4.util.DataUtility;
 import in.co.rays.proj4.util.DataValidator;
@@ -12,7 +16,13 @@ public class SubjectCtl extends BaseCtl<SubjectBean, SubjectModel> {
 
 	@Override
 	public void preload(HttpServletRequest request) {
-		super.preload(request);
+
+		CourseModel cmodel = new CourseModel();
+
+		List<CourseBean> courseList = cmodel.search(null, 0, 0);
+
+		request.setAttribute("courseList", courseList);
+
 	}
 
 	@Override
