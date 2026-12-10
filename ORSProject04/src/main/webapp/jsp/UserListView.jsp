@@ -55,6 +55,7 @@
 						all</th>
 
 					<th>S No.</th>
+					<th>Image</th>
 					<th>First Name</th>
 					<th>Last Name</th>
 					<th>Login Id</th>
@@ -74,6 +75,11 @@
 					<td><input type="checkbox" name="ids"
 						value="<%=bean.getId()%>"></td>
 					<td><%=index++%></td>
+					<td align="center"><img
+						src="<%=ORSView.UPLOAD_PHOTO_CTL%>?id=<%=bean.getId()%>"
+						width="80" height="80"
+						style="object-fit: cover; border-radius: 50%; border: 1px solid #ccc;">
+					</td>
 					<td><%=bean.getFirstName()%></td>
 					<td><%=bean.getLastName()%></td>
 					<td><%=bean.getLogin()%></td>

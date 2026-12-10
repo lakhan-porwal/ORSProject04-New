@@ -12,11 +12,6 @@ import jakarta.servlet.http.HttpServletRequest;
 public class LibraryCtl extends BaseCtl<LibraryBean, LibraryModel> {
 
 	@Override
-	public void preload(HttpServletRequest request) {
-
-	}
-
-	@Override
 	public boolean validate(HttpServletRequest request) {
 
 		boolean pass = true;

@@ -80,7 +80,10 @@ public class UserRegistrationCtl extends BaseCtl<UserBean, UserModel> {
 		bean.setDob(DataUtility.getDate(request.getParameter("dob")));
 		bean.setMobileNo(request.getParameter("mobileNo"));
 		bean.setGender(request.getParameter("gender"));
+
 		bean.setRoleId(RoleBean.STUDENT);
+
+		System.out.println("Role ID = " + bean.getRoleId());
 
 		return bean;
 	}

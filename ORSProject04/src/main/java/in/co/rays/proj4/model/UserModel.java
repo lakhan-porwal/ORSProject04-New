@@ -31,13 +31,7 @@ public class UserModel extends BaseModel<UserBean> {
 
 			pk = nextPK();
 
-			String sql = "INSERT INTO ST_USER " + "(ID, FIRST_NAME, LAST_NAME, LOGIN, PASSWORD, DOB, "
-					+ "MOBILE_NO, ROLE_ID, UNSUCCESSFUL_LOGIN, GENDER, "
-					+ "LAST_LOGIN, USER_LOCK, REGISTERED_IP, LAST_LOGIN_IP, "
-					+ "CREATED_BY, MODIFIED_BY, CREATED_DATETIME, MODIFIED_DATETIME) "
-					+ "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
-
-			pstmt = conn.prepareStatement(sql);
+			pstmt = conn.prepareStatement("insert into st_user values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)");
 
 			pstmt.setLong(1, pk);
 			pstmt.setString(2, bean.getFirstName());
@@ -57,6 +51,7 @@ public class UserModel extends BaseModel<UserBean> {
 			pstmt.setString(16, bean.getModifiedBy());
 			pstmt.setTimestamp(17, bean.getCreatedDateTime());
 			pstmt.setTimestamp(18, bean.getModifiedDateTime());
+			pstmt.setString(19, bean.getPhoto());
 
 			pstmt.executeUpdate();
 			conn.commit();
@@ -212,6 +207,30 @@ public class UserModel extends BaseModel<UserBean> {
 		}
 
 		return sql.toString();
+	}
+
+	public void updatePhoto(long id, String photo) throws ApplicationException {
+		Connection conn = null;
+
+		try {
+			conn = JDBCDataSource.getConnection();
+			conn.setAutoCommit(false); // Begin transaction
+			PreparedStatement pstmt = conn.prepareStatement("UPDATE st_user SET PHOTO = ? WHERE ID = ?");
+			pstmt.setString(1, photo);
+			pstmt.setLong(2, id);
+			pstmt.executeUpdate();
+			conn.commit(); // End transaction
+			pstmt.close();
+		} catch (Exception e) {
+			try {
+				conn.rollback();
+			} catch (Exception ex) {
+				throw new ApplicationException("Exception : updatePhoto rollback exception " + ex.getMessage());
+			}
+			throw new ApplicationException("Exception in updating User Photo");
+		} finally {
+			JDBCDataSource.closeConnection(conn);
+		}
 	}
 
 	@Override

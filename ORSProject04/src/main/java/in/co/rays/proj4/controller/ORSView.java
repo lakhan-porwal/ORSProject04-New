@@ -61,7 +61,7 @@ public interface ORSView {
 	public String MY_PROFILE_CTL = APP_CONTEXT + "/ctl/MyProfileCtl";
 	public String FORGET_PASSWORD_CTL = APP_CONTEXT + "/ForgetPasswordCtl";
 	public String MARKSHEET_MERIT_LIST_CTL = APP_CONTEXT + "/ctl/MarksheetMeritListCtl";
-	public String UPLOAD_PHOTO_CTL = APP_CONTEXT + "/uploadphoto";
+	public String UPLOAD_PHOTO_CTL = APP_CONTEXT + "/ctl/UploadPhotoCtl";
 
 	public String FACULTY_VIEW = PAGE_FOLDER + "/FacultyView.jsp";
 	public String FACULTY_LIST_VIEW = PAGE_FOLDER + "/FacultyListView.jsp";
@@ -72,6 +72,11 @@ public interface ORSView {
 	public String LIBRARY_LIST_VIEW = PAGE_FOLDER + "/LibraryListView.jsp";
 	public String LIBRARY_CTL = APP_CONTEXT + "/ctl/LibraryCtl";
 	public String LIBRARY_LIST_CTL = APP_CONTEXT + "/ctl/LibraryListCtl";
+
+	public String ATTENDANCE_VIEW = PAGE_FOLDER + "/AttendanceView.jsp";
+	public String ATTENDANCE_LIST_VIEW = PAGE_FOLDER + "/AttendanceListView.jsp";
+	public String ATTENDANCE_CTL = APP_CONTEXT + "/ctl/AttendanceCtl";
+	public String ATTENDANCE_LIST_CTL = APP_CONTEXT + "/ctl/AttendanceListCtl";
 
 	public String STUDENT_REPORT_CTL = APP_CONTEXT + "/ctl/StudentReportCtl";
 	public String COLLEGE_REPORT_CTL = APP_CONTEXT + "/ctl/CollegeReportCtl";

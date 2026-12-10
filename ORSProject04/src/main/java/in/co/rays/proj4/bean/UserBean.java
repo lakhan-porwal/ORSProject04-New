@@ -23,6 +23,7 @@ public class UserBean extends BaseBean {
 	private String lock = INACTIVE;
 	private String registeredIP;
 	private String lastLoginIP;
+	private String photo;
 
 	public String getFirstName() {
 		return firstName;
@@ -136,6 +137,14 @@ public class UserBean extends BaseBean {
 		this.lastLoginIP = lastLoginIP;
 	}
 
+	public String getPhoto() {
+		return photo;
+	}
+
+	public void setPhoto(String photo) {
+		this.photo = photo;
+	}
+
 	@Override
 	public String getValue() {
 		return firstName + " " + lastName;
@@ -159,6 +168,7 @@ public class UserBean extends BaseBean {
 			setLock(rs.getString("USER_LOCK"));
 			setRegisteredIP(rs.getString("REGISTERED_IP"));
 			setLastLoginIP(rs.getString("LAST_LOGIN_IP"));
+			setPhoto(rs.getString("PHOTO"));
 
 		} catch (Exception e) {
 			e.printStackTrace();

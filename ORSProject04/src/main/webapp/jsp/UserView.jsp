@@ -42,6 +42,44 @@
 			<%=ServletUtility.getSuccessMessage(request)%>
 		</h3>
 
+		<%
+		if (bean.getId() > 0) {
+		%>
+		<form action="<%=ORSView.UPLOAD_PHOTO_CTL%>" method="POST"
+			enctype="multipart/form-data">
+
+			<input type="hidden" name="id" value="<%=bean.getId()%>">
+
+			<table>
+
+				<tr>
+					<th>Photo</th>
+				</tr>
+
+				<tr>
+					<td align="center"><img
+						src="<%=ORSView.UPLOAD_PHOTO_CTL%>?id=<%=bean.getId()%>"
+						width="80" height="80"
+						style="object-fit: cover; border-radius: 50%; border: 1px solid #ccc;">
+					</td>
+				</tr>
+
+				<tr>
+					<td align="center"><input type="file" name="photo"></td>
+				</tr>
+
+				<tr>
+					<td align="center"><input type="submit" value="Upload Photo">
+					</td>
+				</tr>
+
+			</table>
+
+		</form>
+		<%
+		}
+		%>
+
 		<form action="<%=ORSView.USER_CTL%>" method="post">
 
 			<input type="hidden" name="id" value="<%=bean.getId()%>">
