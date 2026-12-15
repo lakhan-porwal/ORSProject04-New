@@ -1,6 +1,7 @@
 package in.co.rays.proj4.bean;
 
 import java.sql.Date;
+import java.sql.ResultSet;
 
 public class AttendanceBean extends BaseBean {
 
@@ -46,4 +47,19 @@ public class AttendanceBean extends BaseBean {
 		return status;
 	}
 
+	@Override
+	public void setResultSet(ResultSet rs) {
+		super.setResultSet(rs);
+
+		try {
+
+			setStudentId(rs.getLong("STUDENT_ID"));
+			setDate(rs.getDate("DATE"));
+			setStatus(rs.getString("STATUS"));
+			setRemarks(rs.getString("REMARKS"));
+
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
 }

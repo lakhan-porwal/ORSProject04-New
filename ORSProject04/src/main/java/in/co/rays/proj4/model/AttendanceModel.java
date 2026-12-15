@@ -19,14 +19,15 @@ public class AttendanceModel extends BaseModel<AttendanceBean> {
 		long pk = 0;
 
 		try {
+
 			conn = JDBCDataSource.getConnection();
 			conn.setAutoCommit(false);
 
 			pk = nextPK();
 
-			pstmt = conn.prepareStatement("INSERT INTO ST_ATTENDANCE "
-					+ "(ID, STUDENT_ID, DATE, STATUS, REMARKS, CREATED_BY, MODIFIED_BY, CREATED_DATETIME, MODIFIED_DATETIME) "
-					+ "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
+			String sql = "INSERT INTO ST_ATTENDANCE VALUES(?,?,?,?,?,?,?,?,?)";
+
+			pstmt = conn.prepareStatement(sql);
 
 			pstmt.setLong(1, pk);
 			pstmt.setLong(2, bean.getStudentId());
@@ -42,18 +43,22 @@ public class AttendanceModel extends BaseModel<AttendanceBean> {
 
 			conn.commit();
 
+			bean.setId(pk);
+
 		} catch (Exception e) {
+
 			try {
 				if (conn != null) {
 					conn.rollback();
 				}
 			} catch (SQLException ex) {
-				throw new ApplicationException("Attendance add rollback exception: " + ex.getMessage());
+				throw new ApplicationException("Attendance add rollback exception " + ex.getMessage());
 			}
 
-			throw new ApplicationException("Exception in adding Attendance: " + e.getMessage());
+			throw new ApplicationException("Exception in adding Attendance " + e.getMessage());
 
 		} finally {
+
 			try {
 				if (pstmt != null) {
 					pstmt.close();
@@ -61,6 +66,7 @@ public class AttendanceModel extends BaseModel<AttendanceBean> {
 			} catch (SQLException e) {
 				e.printStackTrace();
 			}
+
 			JDBCDataSource.closeConnection(conn);
 		}
 
@@ -74,11 +80,14 @@ public class AttendanceModel extends BaseModel<AttendanceBean> {
 		PreparedStatement pstmt = null;
 
 		try {
+
 			conn = JDBCDataSource.getConnection();
 			conn.setAutoCommit(false);
 
-			pstmt = conn.prepareStatement(
-					"UPDATE ST_ATTENDANCE SET STUDENT_ID=?, DATE=?, STATUS=?, REMARKS=? MODIFIED_BY=?, MODIFIED_DATETIME=? WHERE ID=? ");
+			String sql = "UPDATE ST_ATTENDANCE SET " + "STUDENT_ID=?, ATTENDANCE_DATE=?, STATUS=?, REMARKS=?, "
+					+ "MODIFIED_BY=?, MODIFIED_DATETIME=? WHERE ID=?";
+
+			pstmt = conn.prepareStatement(sql);
 
 			pstmt.setLong(1, bean.getStudentId());
 			pstmt.setDate(2, bean.getDate());
@@ -90,7 +99,7 @@ public class AttendanceModel extends BaseModel<AttendanceBean> {
 
 			pstmt.executeUpdate();
 
-			conn.setAutoCommit(false);
+			conn.commit();
 
 		} catch (Exception e) {
 
@@ -99,12 +108,13 @@ public class AttendanceModel extends BaseModel<AttendanceBean> {
 					conn.rollback();
 				}
 			} catch (SQLException ex) {
-				throw new ApplicationException("Attendance update rollback exception: " + ex.getMessage());
+				throw new ApplicationException("Attendance update rollback exception " + ex.getMessage());
 			}
 
-			throw new ApplicationException("Exception in updating Attendance: " + e.getMessage());
+			throw new ApplicationException("Exception in updating Attendance " + e.getMessage());
 
 		} finally {
+
 			try {
 				if (pstmt != null) {
 					pstmt.close();
@@ -112,24 +122,55 @@ public class AttendanceModel extends BaseModel<AttendanceBean> {
 			} catch (SQLException e) {
 				e.printStackTrace();
 			}
-			JDBCDataSource.closeConnection(conn);
 
+			JDBCDataSource.closeConnection(conn);
 		}
+	}
+
+	public AttendanceBean findByStudentId(long studentId) throws ApplicationException {
+
+		return findByUniqueColumn("STUDENT_ID", String.valueOf(studentId));
 	}
 
 	@Override
 	public String getWhereClause(AttendanceBean bean) {
-		return null;
+
+		StringBuffer sql = new StringBuffer();
+
+		if (bean != null) {
+
+			if (bean.getId() > 0) {
+				sql.append(" AND ID = " + bean.getId());
+			}
+
+			if (bean.getStudentId() > 0) {
+				sql.append(" AND STUDENT_ID = " + bean.getStudentId());
+			}
+
+			if (bean.getDate() != null) {
+				sql.append(" AND ATTENDANCE_DATE = '" + bean.getDate() + "'");
+			}
+
+			if (bean.getStatus() != null && bean.getStatus().length() > 0) {
+				sql.append(" AND STATUS = '" + bean.getStatus() + "'");
+			}
+
+			if (bean.getRemarks() != null && bean.getRemarks().length() > 0) {
+				sql.append(" AND REMARKS LIKE '" + bean.getRemarks() + "%'");
+			}
+		}
+
+		return sql.toString();
 	}
 
 	@Override
 	public String getTable() {
-		return null;
+		return "ST_ATTENDANCE";
 	}
 
 	@Override
 	public AttendanceBean getBean() {
-		return null;
+		return new AttendanceBean();
 	}
 
 }
