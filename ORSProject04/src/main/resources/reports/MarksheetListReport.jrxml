@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="MarksheetReport"
+              pageWidth="842"
+              pageHeight="595"
+              orientation="Landscape"
+              columnWidth="782"
+              leftMargin="30"
+              rightMargin="30"
+              topMargin="20"
+              bottomMargin="20">
+
+    <!-- Java Bean Fields -->
+    <field name="id" class="java.lang.Object"/>
+    <field name="rollNo" class="java.lang.Object"/>
+    <field name="studentId" class="java.lang.Object"/>
+    <field name="name" class="java.lang.Object"/>
+    <field name="physics" class="java.lang.Object"/>
+    <field name="chemistry" class="java.lang.Object"/>
+    <field name="maths" class="java.lang.Object"/>
+
+    <!-- Report Title -->
+    <title>
+        <band height="55">
+
+            <rectangle>
+                <reportElement x="0" y="0"
+                               width="782" height="46"
+                               backcolor="#1565C0"
+                               forecolor="#1565C0"/>
+                <graphicElement>
+                    <pen lineWidth="0.0"/>
+                </graphicElement>
+            </rectangle>
+
+            <staticText>
+                <reportElement x="0" y="4"
+                               width="782" height="38"
+                               forecolor="#FFFFFF"/>
+                <textElement textAlignment="Center"
+                             verticalAlignment="Middle">
+                    <font size="16" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Marksheet Report]]></text>
+            </staticText>
+
+        </band>
+    </title>
+
+    <!-- Page Header -->
+    <pageHeader>
+        <band height="18">
+
+            <staticText>
+                <reportElement x="0" y="0"
+                               width="782" height="18"
+                               forecolor="#666666"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="8"/>
+                </textElement>
+                <text><![CDATA[Online Result System]]></text>
+            </staticText>
+
+        </band>
+    </pageHeader>
+
+    <!-- Column Headers -->
+    <columnHeader>
+        <band height="28">
+
+            <rectangle>
+                <reportElement x="0" y="0"
+                               width="782" height="28"
+                               backcolor="#0D2137"
+                               forecolor="#0D2137"/>
+                <graphicElement>
+                    <pen lineWidth="0.0"/>
+                </graphicElement>
+            </rectangle>
+
+            <staticText>
+                <reportElement x="0" y="0"
+                               width="52" height="28"
+                               forecolor="#FFFFFF"/>
+                <textElement textAlignment="Center"
+                             verticalAlignment="Middle">
+                    <font size="8" isBold="true"/>
+                </textElement>
+                <text><![CDATA[ID]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="52" y="0"
+                               width="100" height="28"
+                               forecolor="#FFFFFF"/>
+                <textElement textAlignment="Center"
+                             verticalAlignment="Middle">
+                    <font size="8" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Roll No]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="152" y="0"
+                               width="100" height="28"
+                               forecolor="#FFFFFF"/>
+                <textElement textAlignment="Center"
+                             verticalAlignment="Middle">
+                    <font size="8" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Student ID]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="252" y="0"
+                               width="180" height="28"
+                               forecolor="#FFFFFF"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="8" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Student Name]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="432" y="0"
+                               width="116" height="28"
+                               forecolor="#FFFFFF"/>
+                <textElement textAlignment="Center"
+                             verticalAlignment="Middle">
+                    <font size="8" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Physics]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="548" y="0"
+                               width="116" height="28"
+                               forecolor="#FFFFFF"/>
+                <textElement textAlignment="Center"
+                             verticalAlignment="Middle">
+                    <font size="8" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Chemistry]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="664" y="0"
+                               width="118" height="28"
+                               forecolor="#FFFFFF"/>
+                <textElement textAlignment="Center"
+                             verticalAlignment="Middle">
+                    <font size="8" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Maths]]></text>
+            </staticText>
+
+        </band>
+    </columnHeader>
+
+    <!-- Detail Section -->
+    <detail>
+        <band height="24">
+
+            <!-- Alternate Row Background -->
+            <rectangle>
+                <reportElement x="0" y="0"
+                               width="782" height="24"
+                               backcolor="#EEF2F7">
+                    <printWhenExpression><![CDATA[$V{REPORT_COUNT} % 2 == 0]]></printWhenExpression>
+                </reportElement>
+                <graphicElement>
+                    <pen lineWidth="0.0"/>
+                </graphicElement>
+            </rectangle>
+
+            <!-- ID -->
+            <textField isBlankWhenNull="true">
+                <reportElement x="0" y="0"
+                               width="52" height="24"
+                               forecolor="#555555"/>
+                <textElement textAlignment="Center"
+                             verticalAlignment="Middle">
+                    <font size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{id}]]></textFieldExpression>
+            </textField>
+
+            <!-- Roll Number -->
+            <textField isBlankWhenNull="true">
+                <reportElement x="52" y="0"
+                               width="100" height="24"/>
+                <textElement textAlignment="Center"
+                             verticalAlignment="Middle">
+                    <font size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{rollNo}]]></textFieldExpression>
+            </textField>
+
+            <!-- Student ID -->
+            <textField isBlankWhenNull="true">
+                <reportElement x="152" y="0"
+                               width="100" height="24"/>
+                <textElement textAlignment="Center"
+                             verticalAlignment="Middle">
+                    <font size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{studentId}]]></textFieldExpression>
+            </textField>
+
+            <!-- Student Name -->
+            <textField isBlankWhenNull="true">
+                <reportElement x="252" y="0"
+                               width="180" height="24"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="8" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{name}]]></textFieldExpression>
+            </textField>
+
+            <!-- Physics -->
+            <textField isBlankWhenNull="true">
+                <reportElement x="432" y="0"
+                               width="116" height="24"/>
+                <textElement textAlignment="Center"
+                             verticalAlignment="Middle">
+                    <font size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{physics}]]></textFieldExpression>
+            </textField>
+
+            <!-- Chemistry -->
+            <textField isBlankWhenNull="true">
+                <reportElement x="548" y="0"
+                               width="116" height="24"/>
+                <textElement textAlignment="Center"
+                             verticalAlignment="Middle">
+                    <font size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{chemistry}]]></textFieldExpression>
+            </textField>
+
+            <!-- Maths -->
+            <textField isBlankWhenNull="true">
+                <reportElement x="664" y="0"
+                               width="118" height="24"/>
+                <textElement textAlignment="Center"
+                             verticalAlignment="Middle">
+                    <font size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{maths}]]></textFieldExpression>
+            </textField>
+
+        </band>
+    </detail>
+
+    <!-- Page Footer -->
+    <pageFooter>
+        <band height="20">
+
+            <line>
+                <reportElement x="0" y="0"
+                               width="782" height="1"
+                               forecolor="#CCCCCC"/>
+            </line>
+
+            <staticText>
+                <reportElement x="0" y="3"
+                               width="391" height="16"
+                               forecolor="#888888"/>
+                <textElement>
+                    <font size="8"/>
+                </textElement>
+                <text><![CDATA[Online Result System - Marksheet Report]]></text>
+            </staticText>
+
+            <textField>
+                <reportElement x="391" y="3"
+                               width="391" height="16"
+                               forecolor="#888888"/>
+                <textElement textAlignment="Right">
+                    <font size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression>
+            </textField>
+
+        </band>
+    </pageFooter>
+
+    <!-- Summary Section -->
+    <summary>
+        <band height="30">
+
+            <line>
+                <reportElement x="0" y="4"
+                               width="782" height="1"
+                               forecolor="#CCCCCC"/>
+            </line>
+
+            <textField>
+                <reportElement x="0" y="10"
+                               width="400" height="18"
+                               forecolor="#1565C0"/>
+                <textElement>
+                    <font size="9" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Total Marksheet Records: " + $V{REPORT_COUNT}]]></textFieldExpression>
+            </textField>
+
+        </band>
+    </summary>
+
+</jasperReport>
