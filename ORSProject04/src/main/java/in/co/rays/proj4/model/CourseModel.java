@@ -9,8 +9,21 @@ import in.co.rays.proj4.exception.ApplicationException;
 import in.co.rays.proj4.exception.DuplicateRecordException;
 import in.co.rays.proj4.util.JDBCDataSource;
 
+/**
+ * Provides database operations for course records.
+ *
+ * @author Lakhan Porwal
+ */
 public class CourseModel extends BaseModel<CourseBean> {
 
+	/**
+	 * Inserts a course after checking that its name is unique.
+	 *
+	 * @param bean course data to insert
+	 * @return the generated course ID
+	 * @throws ApplicationException      if the database operation fails
+	 * @throws DuplicateRecordException if a course with the same name exists
+	 */
 	@Override
 	public long add(CourseBean bean)
 			throws ApplicationException, DuplicateRecordException {
@@ -76,6 +89,13 @@ public class CourseModel extends BaseModel<CourseBean> {
 		return pk;
 	}
 
+	/**
+	 * Updates an existing course after checking that its name is unique.
+	 *
+	 * @param bean course data containing the ID and updated values
+	 * @throws ApplicationException      if the database operation fails
+	 * @throws DuplicateRecordException if another course already has this name
+	 */
 	@Override
 	public void update(CourseBean bean)
 			throws ApplicationException, DuplicateRecordException {
@@ -133,10 +153,23 @@ public class CourseModel extends BaseModel<CourseBean> {
 		}
 	}
 
+	/**
+	 * Finds a course by its exact name.
+	 *
+	 * @param name course name to search for
+	 * @return the matching course, or {@code null} if none is found
+	 * @throws ApplicationException if the database operation fails
+	 */
 	public CourseBean findByName(String name) throws ApplicationException {
 		return findByUniqueColumn("NAME", name);
 	}
 
+	/**
+	 * Builds SQL conditions from the populated course fields.
+	 *
+	 * @param bean course fields to use as filters; may be {@code null}
+	 * @return SQL conditions beginning with {@code AND}, or an empty string
+	 */
 	@Override
 	public String getWhereClause(CourseBean bean) {
 
@@ -164,11 +197,21 @@ public class CourseModel extends BaseModel<CourseBean> {
 		return sql.toString();
 	}
 
+	/**
+	 * Returns the database table used for course records.
+	 *
+	 * @return the course table name
+	 */
 	@Override
 	public String getTable() {
 		return "st_course";
 	}
 
+	/**
+	 * Creates an empty course bean.
+	 *
+	 * @return a new {@link CourseBean}
+	 */
 	@Override
 	public CourseBean getBean() {
 		return new CourseBean();

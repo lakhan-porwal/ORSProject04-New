@@ -10,8 +10,21 @@ import in.co.rays.proj4.exception.ApplicationException;
 import in.co.rays.proj4.exception.DuplicateRecordException;
 import in.co.rays.proj4.util.JDBCDataSource;
 
+/**
+ * Provides database operations for faculty records.
+ *
+ * @author Lakhan Porwal
+ */
 public class FacultyModel extends BaseModel<FacultyBean> {
 
+	/**
+	 * Inserts a faculty record after checking email uniqueness and validating its college.
+	 *
+	 * @param bean faculty data to insert
+	 * @return the generated faculty ID
+	 * @throws ApplicationException      if the database operation fails or the college is missing
+	 * @throws DuplicateRecordException if a faculty member already uses the email
+	 */
 	@Override
 	public long add(FacultyBean bean)
 			throws ApplicationException, DuplicateRecordException {
@@ -97,6 +110,13 @@ public class FacultyModel extends BaseModel<FacultyBean> {
 		return pk;
 	}
 
+	/**
+	 * Updates a faculty record after checking email uniqueness and validating its college.
+	 *
+	 * @param bean faculty data containing the ID and updated values
+	 * @throws ApplicationException      if the database operation fails or the college is missing
+	 * @throws DuplicateRecordException if another faculty member uses the email
+	 */
 	@Override
 	public void update(FacultyBean bean)
 			throws ApplicationException, DuplicateRecordException {
@@ -174,11 +194,24 @@ public class FacultyModel extends BaseModel<FacultyBean> {
 		}
 	}
 
+	/**
+	 * Finds a faculty record by its exact email address.
+	 *
+	 * @param email email address to search for
+	 * @return the matching faculty record, or {@code null} if none is found
+	 * @throws ApplicationException if the database operation fails
+	 */
 	public FacultyBean findByEmail(String email)
 			throws ApplicationException {
 		return findByUniqueColumn("EMAIL", email);
 	}
 
+	/**
+	 * Builds SQL conditions from the populated faculty fields.
+	 *
+	 * @param bean faculty fields to use as filters; may be {@code null}
+	 * @return SQL conditions beginning with {@code AND}, or an empty string
+	 */
 	@Override
 	public String getWhereClause(FacultyBean bean) {
 
@@ -226,11 +259,21 @@ public class FacultyModel extends BaseModel<FacultyBean> {
 		return sql.toString();
 	}
 
+	/**
+	 * Returns the database table used for faculty records.
+	 *
+	 * @return the faculty table name
+	 */
 	@Override
 	public String getTable() {
 		return "st_faculty";
 	}
 
+	/**
+	 * Creates an empty faculty bean.
+	 *
+	 * @return a new {@link FacultyBean}
+	 */
 	@Override
 	public FacultyBean getBean() {
 		return new FacultyBean();

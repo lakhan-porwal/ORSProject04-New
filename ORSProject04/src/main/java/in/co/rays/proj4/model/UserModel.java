@@ -3,14 +3,32 @@ package in.co.rays.proj4.model;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
+import java.util.HashMap;
 
 import in.co.rays.proj4.bean.UserBean;
 import in.co.rays.proj4.exception.ApplicationException;
 import in.co.rays.proj4.exception.DuplicateRecordException;
+import in.co.rays.proj4.util.EmailBuilder;
+import in.co.rays.proj4.util.EmailMessage;
+import in.co.rays.proj4.util.EmailUtility;
 import in.co.rays.proj4.util.JDBCDataSource;
 
+/**
+ * Provides database operations for user records, including authentication,
+ * searching, registration, password management, and photo updates.
+ *
+ * @author Lakhan Porwal
+ */
 public class UserModel extends BaseModel<UserBean> {
 
+	/**
+	 * Inserts a user record after checking that its login is unique.
+	 *
+	 * @param bean user data to insert
+	 * @return the generated user ID
+	 * @throws ApplicationException     if the database operation fails
+	 * @throws DuplicateRecordException if the login is already in use
+	 */
 	@Override
 	public long add(UserBean bean) throws ApplicationException, DuplicateRecordException {
 
@@ -83,6 +101,13 @@ public class UserModel extends BaseModel<UserBean> {
 		return pk;
 	}
 
+	/**
+	 * Updates an existing user record after checking that its login is unique.
+	 *
+	 * @param bean user data containing the ID and updated values
+	 * @throws ApplicationException     if the database operation fails
+	 * @throws DuplicateRecordException if another user already uses the login
+	 */
 	@Override
 	public void update(UserBean bean) throws ApplicationException, DuplicateRecordException {
 
@@ -150,10 +175,26 @@ public class UserModel extends BaseModel<UserBean> {
 		}
 	}
 
+	/**
+	 * Finds a user by the exact login value.
+	 *
+	 * @param login login value to search for
+	 * @return the matching user, or {@code null} if no user is found
+	 * @throws ApplicationException if the database operation fails
+	 */
 	public UserBean findByLogin(String login) throws ApplicationException {
 		return findByUniqueColumn("LOGIN", login);
 	}
 
+	/**
+	 * Authenticates a user using the supplied login and password.
+	 *
+	 * @param login    login value to authenticate
+	 * @param password password to verify
+	 * @return the matching user if the credentials are valid; otherwise
+	 *         {@code null}
+	 * @throws ApplicationException if the database operation fails
+	 */
 	public UserBean authenticate(String login, String password) throws ApplicationException {
 
 		UserBean bean = findByLogin(login);
@@ -165,6 +206,12 @@ public class UserModel extends BaseModel<UserBean> {
 		return null;
 	}
 
+	/**
+	 * Builds the SQL conditions used to filter users by the populated bean fields.
+	 *
+	 * @param bean user fields to use as filters; may be {@code null}
+	 * @return SQL conditions beginning with {@code AND}, or an empty string
+	 */
 	@Override
 	public String getWhereClause(UserBean bean) {
 
@@ -208,6 +255,13 @@ public class UserModel extends BaseModel<UserBean> {
 		return sql.toString();
 	}
 
+	/**
+	 * Updates the photo value for the user with the specified ID.
+	 *
+	 * @param id    ID of the user to update
+	 * @param photo photo value to store
+	 * @throws ApplicationException if the database operation fails
+	 */
 	public void updatePhoto(long id, String photo) throws ApplicationException {
 		Connection conn = null;
 
@@ -232,11 +286,127 @@ public class UserModel extends BaseModel<UserBean> {
 		}
 	}
 
+	/**
+	 * Registers a user and sends a registration email containing the account
+	 * credentials.
+	 *
+	 * @param bean user data to register
+	 * @return the generated user ID
+	 */
+	public long register(UserBean bean) {
+
+		long i = add(bean);
+
+		HashMap<String, String> map = new HashMap<String, String>();
+		EmailMessage msg = new EmailMessage();
+
+		map.put("login", bean.getLogin());
+		map.put("password", bean.getPassword());
+
+		msg.setTo(bean.getLogin());
+		msg.setSubject("User Registration");
+		msg.setMessage(EmailBuilder.getUserRegistrationMessage(map));
+		msg.setMessageType(EmailMessage.HTML_MSG);
+
+		EmailUtility.sendMail(msg);
+
+		return i;
+
+	}
+
+	/**
+	 * Sends a password reminder email for the account matching the supplied login.
+	 *
+	 * @param login login value of the account
+	 * @return the matching user, or {@code null} if no account is found
+	 */
+	public UserBean forgetPassword(String login) {
+
+		UserBean bean = findByLogin(login);
+
+		if (bean == null) {
+			return null;
+		}
+
+		HashMap<String, String> map = new HashMap<String, String>();
+		EmailMessage msg = new EmailMessage();
+
+		if (bean != null) {
+
+			map.put("login", bean.getLogin());
+			map.put("password", bean.getPassword());
+			map.put("firstName", bean.getFirstName());
+			map.put("lastName", bean.getLastName());
+
+			msg.setTo(bean.getLogin());
+			msg.setSubject("Forget Password");
+			msg.setMessage(EmailBuilder.getForgetPasswordMessage(map));
+			msg.setMessageType(EmailMessage.HTML_MSG);
+
+			EmailUtility.sendMail(msg);
+		}
+
+		return bean;
+
+	}
+
+	/**
+	 * Changes the account password when the supplied current password matches, then
+	 * sends a password-change notification email.
+	 *
+	 * @param login       login value of the account
+	 * @param oldPassword current password to verify
+	 * @param newPassword password to set
+	 * @return the updated user, or {@code null} if no account is found or the
+	 *         current password does not match
+	 */
+	public UserBean changePassword(String login, String oldPassword, String newPassword) {
+
+		UserBean bean = findByLogin(login);
+
+		if (bean != null && bean.getPassword().equals(oldPassword)) {
+
+			bean.setPassword(newPassword);
+
+			update(bean);
+
+			HashMap<String, String> map = new HashMap<String, String>();
+
+			EmailMessage msg = new EmailMessage();
+
+			map.put("login", bean.getLogin());
+			map.put("password", bean.getPassword());
+			map.put("firstName", bean.getFirstName());
+			map.put("lastName", bean.getLastName());
+
+			msg.setTo(bean.getLogin());
+			msg.setSubject("Change Password");
+			msg.setMessage(EmailBuilder.getChangePasswordMessage(map));
+			msg.setMessageType(EmailMessage.HTML_MSG);
+
+			EmailUtility.sendMail(msg);
+
+			return bean;
+		}
+
+		return null;
+	}
+
+	/**
+	 * Returns the database table used for user records.
+	 *
+	 * @return the user table name
+	 */
 	@Override
 	public String getTable() {
 		return "st_user";
 	}
 
+	/**
+	 * Creates an empty user bean.
+	 *
+	 * @return a new {@link UserBean}
+	 */
 	@Override
 	public UserBean getBean() {
 		return new UserBean();

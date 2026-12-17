@@ -11,8 +11,21 @@ import in.co.rays.proj4.exception.ApplicationException;
 import in.co.rays.proj4.exception.DuplicateRecordException;
 import in.co.rays.proj4.util.JDBCDataSource;
 
+/**
+ * Provides database operations for student records.
+ *
+ * @author Lakhan Porwal
+ */
 public class StudentModel extends BaseModel<StudentBean> {
 
+    /**
+     * Inserts a student after checking email uniqueness and validating the college.
+     *
+     * @param bean student data to insert
+     * @return the generated student ID
+     * @throws ApplicationException      if the database operation fails or the college is missing
+     * @throws DuplicateRecordException if a student with the email already exists
+     */
     @Override
     public long add(StudentBean bean)
             throws ApplicationException, DuplicateRecordException {
@@ -94,6 +107,13 @@ public class StudentModel extends BaseModel<StudentBean> {
         return pk;
     }
 
+    /**
+     * Updates a student after checking email uniqueness and validating the college.
+     *
+     * @param bean student data containing the ID and updated values
+     * @throws ApplicationException      if the database operation fails or the college is missing
+     * @throws DuplicateRecordException if another student uses the email
+     */
     @Override
     public void update(StudentBean bean)
             throws ApplicationException, DuplicateRecordException {
@@ -167,11 +187,24 @@ public class StudentModel extends BaseModel<StudentBean> {
         }
     }
 
+    /**
+     * Finds a student by its exact email address.
+     *
+     * @param email email address to search for
+     * @return the matching student, or {@code null} if none is found
+     * @throws ApplicationException if the database operation fails
+     */
     public StudentBean findByEmailId(String email)
             throws ApplicationException {
         return findByUniqueColumn("EMAIL", email);
     }
 
+    /**
+     * Builds SQL conditions from the populated student fields.
+     *
+     * @param bean student fields to use as filters; may be {@code null}
+     * @return SQL conditions beginning with {@code AND}, or an empty string
+     */
     @Override
     public String getWhereClause(StudentBean bean) {
 
@@ -221,11 +254,21 @@ public class StudentModel extends BaseModel<StudentBean> {
         return sql.toString();
     }
 
+    /**
+     * Returns the database table used for student records.
+     *
+     * @return the student table name
+     */
     @Override
     public String getTable() {
         return "st_student";
     }
 
+    /**
+     * Creates an empty student bean.
+     *
+     * @return a new {@link StudentBean}
+     */
     @Override
     public StudentBean getBean() {
         return new StudentBean();

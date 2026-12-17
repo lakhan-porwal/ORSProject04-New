@@ -8,37 +8,31 @@
 MessageSource ms = MessageSource.getInstance();
 
 UserBean userBean = (UserBean) session.getAttribute("user");
-
 String roleName = (String) session.getAttribute("role");
 
 boolean isLogin = userBean != null;
 
 String welcomeMsg = "Hi, ";
-
 String locale = ms.getLanguage();
 
 // Get Role Name if session role is null
 if (isLogin && roleName == null) {
 	try {
 		RoleModel roleModel = new RoleModel();
-
 		RoleBean roleBean = roleModel.findByPK(userBean.getRoleId());
 
 		if (roleBean != null) {
 	roleName = roleBean.getName();
 	session.setAttribute("role", roleName);
 		}
-
 	} catch (Exception e) {
 		e.printStackTrace();
 	}
 }
 %>
 
-
 <!DOCTYPE html>
 <html>
-
 <head>
 <meta charset="UTF-8">
 <title>ORS Project</title>
@@ -56,59 +50,61 @@ if (isLogin && roleName == null) {
 				%>
 
 				<div>
-
 					<h3>
-						<b><%=welcomeMsg + userBean.getFirstName() + "(" + roleName + ")"%></b>
+						<%=welcomeMsg + userBean.getFirstName() + "(" + roleName + ")"%>
 					</h3>
 
 					<!-- Welcome -->
-					<a href="<%=ORSView.WELCOME_CTL%>"><b>Welcome</b></a> |
+					<a href="<%=ORSView.WELCOME_CTL%>">Welcome</a> |
 
 					<!-- Role -->
-					<a href="<%=ORSView.ROLE_CTL%>"><b>Add Role</b></a> | <a
-						href="<%=ORSView.ROLE_LIST_CTL%>"><b>Role List</b></a> |
+					<a href="<%=ORSView.ROLE_CTL%>">Add Role</a> | <a
+						href="<%=ORSView.ROLE_LIST_CTL%>">Role List</a> |
 
 					<!-- College -->
-					<a href="<%=ORSView.COLLEGE_CTL%>"><b>Add College</b></a> | <a
-						href="<%=ORSView.COLLEGE_LIST_CTL%>"><b>College List</b></a> |
+					<a href="<%=ORSView.COLLEGE_CTL%>">Add College</a> | <a
+						href="<%=ORSView.COLLEGE_LIST_CTL%>">College List</a> |
 
 					<!-- Course -->
-					<a href="<%=ORSView.COURSE_CTL%>"><b>Add Course</b></a> | <a
-						href="<%=ORSView.COURSE_LIST_CTL%>"><b>Course List</b></a> |
+					<a href="<%=ORSView.COURSE_CTL%>">Add Course</a> | <a
+						href="<%=ORSView.COURSE_LIST_CTL%>">Course List</a> |
 
 					<!-- Subject -->
-					<a href="<%=ORSView.SUBJECT_CTL%>"><b>Add Subject</b></a> | <a
-						href="<%=ORSView.SUBJECT_LIST_CTL%>"><b>Subject List</b></a> |
+					<a href="<%=ORSView.SUBJECT_CTL%>">Add Subject</a> | <a
+						href="<%=ORSView.SUBJECT_LIST_CTL%>">Subject List</a> |
 
 					<!-- Faculty -->
-					<a href="<%=ORSView.FACULTY_CTL%>"><b>Add Faculty</b></a> | <a
-						href="<%=ORSView.FACULTY_LIST_CTL%>"><b>Faculty List</b></a> |
+					<a href="<%=ORSView.FACULTY_CTL%>">Add Faculty</a> | <a
+						href="<%=ORSView.FACULTY_LIST_CTL%>">Faculty List</a> |
 
 					<!-- Student -->
-					<a href="<%=ORSView.STUDENT_CTL%>"><b>Add Student</b></a> | <a
-						href="<%=ORSView.STUDENT_LIST_CTL%>"><b>Student List</b></a> |
+					<a href="<%=ORSView.STUDENT_CTL%>">Add Student</a> | <a
+						href="<%=ORSView.STUDENT_LIST_CTL%>">Student List</a> |
 
 					<!-- Marksheet -->
-					<a href="<%=ORSView.MARKSHEET_CTL%>"><b>Add Marksheet</b></a> | <a
-						href="<%=ORSView.MARKSHEET_LIST_CTL%>"><b>Marksheet List</b></a> |
+					<a href="<%=ORSView.MARKSHEET_CTL%>">Add Marksheet</a> | <a
+						href="<%=ORSView.MARKSHEET_LIST_CTL%>">Marksheet List</a> |
 
 					<!-- User -->
-					<a href="<%=ORSView.USER_CTL%>"><b>Add User</b></a> | <a
-						href="<%=ORSView.USER_LIST_CTL%>"><b>User List</b></a> |
+					<a href="<%=ORSView.USER_CTL%>">Add User</a> | <a
+						href="<%=ORSView.USER_LIST_CTL%>">User List</a> |
 
 					<!-- Library -->
-					<a href="<%=ORSView.LIBRARY_CTL%>"><b>Add Library</b></a> | <a
-						href="<%=ORSView.LIBRARY_LIST_CTL%>"><b>Library List</b></a> |
+					<a href="<%=ORSView.LIBRARY_CTL%>">Add Library</a> | <a
+						href="<%=ORSView.LIBRARY_LIST_CTL%>">Library List</a> |
 
 					<!-- Attendance -->
-					<a href="<%=ORSView.ATTENDANCE_CTL%>"><b>Add Attendance</b></a> | <a
-						href="<%=ORSView.ATTENDANCE_LIST_CTL%>"><b>Attendance List</b></a>
-					|
+					<a href="<%=ORSView.ATTENDANCE_CTL%>">Add Attendance</a> | <a
+						href="<%=ORSView.ATTENDANCE_LIST_CTL%>">Attendance List</a> |
+
+					<!-- Forget Password -->
+					<a href="<%=ORSView.FORGET_PASSWORD_CTL%>">Forget Password</a> |
+
+					<!-- Change Password -->
+					<a href="<%=ORSView.CHANGE_PASSWORD_CTL%>">Change Password</a> |
 
 					<!-- Logout -->
-					<a href="<%=ORSView.LOGIN_CTL + "?operation=logout"%>"> <b>Logout</b>
-					</a>
-
+					<a href="<%=ORSView.LOGIN_CTL + "?operation=logout"%>">Logout</a>
 				</div> <%
  }
 
@@ -116,14 +112,12 @@ if (isLogin && roleName == null) {
  %>
 
 				<div>
-
 					<h3>Hi, Guest</h3>
 
-					<a href="<%=ORSView.WELCOME_CTL%>"><b>Welcome</b></a> | <a
-						href="<%=ORSView.LOGIN_CTL%>"><b>Login</b></a> | <a
-						href="<%=ORSView.USER_REGISTRATION_CTL%>"> <b>SignUp</b>
-					</a>
-
+					<a href="<%=ORSView.WELCOME_CTL%>">Welcome</a> | <a
+						href="<%=ORSView.LOGIN_CTL%>">Login</a> | <a
+						href="<%=ORSView.USER_REGISTRATION_CTL%>">SignUp</a> | <a
+						href="<%=ORSView.FORGET_PASSWORD_CTL%>">Forget Password</a>
 				</div> <%
  }
  %>
@@ -132,21 +126,15 @@ if (isLogin && roleName == null) {
 
 			<!-- Language Dropdown -->
 			<td style="width: 120px; text-align: center;">
-
 				<form style="margin: 0;">
-
 					<select name="lang" onchange="this.form.submit()">
-
 						<option value="en" <%=("en".equals(locale)) ? "selected" : ""%>>
 							English</option>
 
 						<option value="hi" <%=("hi".equals(locale)) ? "selected" : ""%>>
 							Hindi</option>
-
 					</select>
-
 				</form>
-
 			</td>
 
 			<!-- Application Logo -->

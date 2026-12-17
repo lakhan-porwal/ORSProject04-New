@@ -13,18 +13,62 @@ import in.co.rays.proj4.exception.DatabaseException;
 import in.co.rays.proj4.exception.DuplicateRecordException;
 import in.co.rays.proj4.util.JDBCDataSource;
 
+/**
+ * Defines common persistence operations for model classes backed by a
+ * {@link BaseBean} type.
+ *
+ * @param <T> bean type managed by this model
+ * @author Lakhan Porwal
+ */
 public abstract class BaseModel<T extends BaseBean> {
 
+	/**
+	 * Inserts a bean into the model's table.
+	 *
+	 * @param bean bean data to insert
+	 * @return the generated record ID
+	 * @throws ApplicationException      if the database operation fails
+	 * @throws DuplicateRecordException if the record conflicts with an existing record
+	 */
 	public abstract long add(T bean) throws ApplicationException, DuplicateRecordException;
 
+	/**
+	 * Updates a bean in the model's table.
+	 *
+	 * @param bean bean data containing the ID and updated values
+	 * @throws ApplicationException      if the database operation fails
+	 * @throws DuplicateRecordException if the record conflicts with an existing record
+	 */
 	public abstract void update(T bean) throws ApplicationException, DuplicateRecordException;
 
+	/**
+	 * Builds the SQL filter conditions for the supplied bean.
+	 *
+	 * @param bean bean fields to use as filters
+	 * @return SQL conditions used by {@link #search(BaseBean, int, int)}
+	 */
 	public abstract String getWhereClause(T bean);
 
+	/**
+	 * Returns the database table managed by this model.
+	 *
+	 * @return database table name
+	 */
 	public abstract String getTable();
 
+	/**
+	 * Creates an empty bean of the model's bean type.
+	 *
+	 * @return a new bean instance
+	 */
 	public abstract T getBean();
 
+	/**
+	 * Retrieves the next record ID based on the largest current ID in the table.
+	 *
+	 * @return the next record ID
+	 * @throws DatabaseException if the database query fails
+	 */
 	public Integer nextPK() throws DatabaseException {
 
 		Connection conn = null;
@@ -54,6 +98,12 @@ public abstract class BaseModel<T extends BaseBean> {
 		return pk + 1;
 	}
 
+	/**
+	 * Deletes a record by its ID.
+	 *
+	 * @param id ID of the record to delete
+	 * @throws DatabaseException if the delete operation fails
+	 */
 	public void delete(int id) throws DatabaseException {
 
 		Connection conn = null;
@@ -85,6 +135,13 @@ public abstract class BaseModel<T extends BaseBean> {
 		}
 	}
 
+	/**
+	 * Finds a record by its primary key.
+	 *
+	 * @param pk primary key to search for
+	 * @return the matching bean, or {@code null} if none is found
+	 * @throws ApplicationException if the database operation fails
+	 */
 	public T findByPK(long pk) throws ApplicationException {
 
 		Connection conn = null;
@@ -118,6 +175,14 @@ public abstract class BaseModel<T extends BaseBean> {
 		return bean;
 	}
 
+	/**
+	 * Finds the first record matching a unique column value.
+	 *
+	 * @param column database column name to search
+	 * @param value value to match
+	 * @return the matching bean, or {@code null} if none is found
+	 * @throws ApplicationException if the database operation fails
+	 */
 	public T findByUniqueColumn(String column, String value) throws ApplicationException {
 
 		Connection conn = null;
@@ -152,6 +217,16 @@ public abstract class BaseModel<T extends BaseBean> {
 		return bean;
 	}
 
+	/**
+	 * Searches for records matching the supplied bean fields, with optional
+	 * pagination.
+	 *
+	 * @param bean bean fields to use as filters
+	 * @param pageNo one-based page number when pagination is enabled
+	 * @param pageSize maximum number of records per page; non-positive disables pagination
+	 * @return matching records
+	 * @throws ApplicationException if the database operation fails
+	 */
 	public List<T> search(T bean, int pageNo, int pageSize) throws ApplicationException {
 
 		ArrayList<T> list = new ArrayList<T>();
@@ -196,6 +271,14 @@ public abstract class BaseModel<T extends BaseBean> {
 		return list;
 	}
 
+	/**
+	 * Returns records from the model's table, with optional pagination.
+	 *
+	 * @param pageNo one-based page number when pagination is enabled
+	 * @param pageSize maximum number of records per page; non-positive disables pagination
+	 * @return records from the table
+	 * @throws ApplicationException if the database operation fails
+	 */
 	public List<T> list(int pageNo, int pageSize) throws ApplicationException {
 
 		ArrayList<T> list = new ArrayList<T>();
@@ -236,6 +319,12 @@ public abstract class BaseModel<T extends BaseBean> {
 		return list;
 	}
 
+	/**
+	 * Returns all records from the model's table without pagination.
+	 *
+	 * @return all records from the table
+	 * @throws ApplicationException if the database operation fails
+	 */
 	public List<T> list() throws ApplicationException {
 
 		return list(0, 0);

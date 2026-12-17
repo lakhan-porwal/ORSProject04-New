@@ -9,8 +9,21 @@ import in.co.rays.proj4.exception.ApplicationException;
 import in.co.rays.proj4.exception.DuplicateRecordException;
 import in.co.rays.proj4.util.JDBCDataSource;
 
+/**
+ * Provides database operations for student attendance records.
+ *
+ * @author Lakhan Porwal
+ */
 public class AttendanceModel extends BaseModel<AttendanceBean> {
 
+	/**
+	 * Inserts an attendance record.
+	 *
+	 * @param bean attendance data to insert
+	 * @return the generated attendance ID
+	 * @throws ApplicationException      if the database operation fails
+	 * @throws DuplicateRecordException if a duplicate record is detected
+	 */
 	@Override
 	public long add(AttendanceBean bean) throws ApplicationException, DuplicateRecordException {
 
@@ -73,6 +86,13 @@ public class AttendanceModel extends BaseModel<AttendanceBean> {
 		return pk;
 	}
 
+	/**
+	 * Updates an existing attendance record.
+	 *
+	 * @param bean attendance data containing the ID and updated values
+	 * @throws ApplicationException      if the database operation fails
+	 * @throws DuplicateRecordException if a duplicate record is detected
+	 */
 	@Override
 	public void update(AttendanceBean bean) throws ApplicationException, DuplicateRecordException {
 
@@ -127,11 +147,24 @@ public class AttendanceModel extends BaseModel<AttendanceBean> {
 		}
 	}
 
+	/**
+	 * Finds an attendance record by student ID.
+	 *
+	 * @param studentId ID of the student
+	 * @return the matching attendance record, or {@code null} if none is found
+	 * @throws ApplicationException if the database operation fails
+	 */
 	public AttendanceBean findByStudentId(long studentId) throws ApplicationException {
 
 		return findByUniqueColumn("STUDENT_ID", String.valueOf(studentId));
 	}
 
+	/**
+	 * Builds SQL conditions from the populated attendance fields.
+	 *
+	 * @param bean attendance fields to use as filters; may be {@code null}
+	 * @return SQL conditions beginning with {@code AND}, or an empty string
+	 */
 	@Override
 	public String getWhereClause(AttendanceBean bean) {
 
@@ -163,11 +196,21 @@ public class AttendanceModel extends BaseModel<AttendanceBean> {
 		return sql.toString();
 	}
 
+	/**
+	 * Returns the database table used for attendance records.
+	 *
+	 * @return the attendance table name
+	 */
 	@Override
 	public String getTable() {
 		return "ST_ATTENDANCE";
 	}
 
+	/**
+	 * Creates an empty attendance bean.
+	 *
+	 * @return a new {@link AttendanceBean}
+	 */
 	@Override
 	public AttendanceBean getBean() {
 		return new AttendanceBean();

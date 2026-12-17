@@ -10,8 +10,21 @@ import in.co.rays.proj4.exception.ApplicationException;
 import in.co.rays.proj4.exception.DuplicateRecordException;
 import in.co.rays.proj4.util.JDBCDataSource;
 
+/**
+ * Provides database operations for student marksheet records.
+ *
+ * @author Lakhan Porwal
+ */
 public class MarksheetModel extends BaseModel<MarksheetBean> {
 
+	/**
+	 * Inserts a marksheet after checking roll-number uniqueness and validating its student.
+	 *
+	 * @param bean marksheet data to insert
+	 * @return the generated marksheet ID
+	 * @throws ApplicationException      if the database operation fails or the student is missing
+	 * @throws DuplicateRecordException if a marksheet with the roll number exists
+	 */
 	@Override
 	public long add(MarksheetBean bean) throws ApplicationException, DuplicateRecordException {
 
@@ -86,6 +99,13 @@ public class MarksheetModel extends BaseModel<MarksheetBean> {
 		return pk;
 	}
 
+	/**
+	 * Updates a marksheet after checking roll-number uniqueness and validating its student.
+	 *
+	 * @param bean marksheet data containing the ID and updated values
+	 * @throws ApplicationException      if the database operation fails or the student is missing
+	 * @throws DuplicateRecordException if another marksheet uses the roll number
+	 */
 	@Override
 	public void update(MarksheetBean bean) throws ApplicationException, DuplicateRecordException {
 
@@ -151,20 +171,43 @@ public class MarksheetModel extends BaseModel<MarksheetBean> {
 		}
 	}
 
+	/**
+	 * Finds a marksheet by its exact roll number.
+	 *
+	 * @param rollNo roll number to search for
+	 * @return the matching marksheet, or {@code null} if none is found
+	 * @throws ApplicationException if the database operation fails
+	 */
 	public MarksheetBean findByRollNo(String rollNo) throws ApplicationException {
 		return findByUniqueColumn("ROLL_NO", rollNo);
 	}
 
+	/**
+	 * Returns the database table used for marksheet records.
+	 *
+	 * @return the marksheet table name
+	 */
 	@Override
 	public String getTable() {
 		return "st_marksheet";
 	}
 
+	/**
+	 * Creates an empty marksheet bean.
+	 *
+	 * @return a new {@link MarksheetBean}
+	 */
 	@Override
 	public MarksheetBean getBean() {
 		return new MarksheetBean();
 	}
 
+	/**
+	 * Builds SQL conditions from the populated marksheet fields.
+	 *
+	 * @param bean marksheet fields to use as filters; may be {@code null}
+	 * @return SQL conditions beginning with {@code AND}, or an empty string
+	 */
 	@Override
 	public String getWhereClause(MarksheetBean bean) {
 

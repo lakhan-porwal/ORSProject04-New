@@ -9,8 +9,21 @@ import in.co.rays.proj4.exception.ApplicationException;
 import in.co.rays.proj4.exception.DuplicateRecordException;
 import in.co.rays.proj4.util.JDBCDataSource;
 
+/**
+ * Provides database operations for library records.
+ *
+ * @author Lakhan Porwal
+ */
 public class LibraryModel extends BaseModel<LibraryBean> {
 
+	/**
+	 * Inserts a library after checking that its name is unique.
+	 *
+	 * @param bean library data to insert
+	 * @return the generated library ID
+	 * @throws ApplicationException      if the database operation fails
+	 * @throws DuplicateRecordException if a library with the same name exists
+	 */
 	@Override
 	public long add(LibraryBean bean) throws ApplicationException, DuplicateRecordException {
 
@@ -76,6 +89,13 @@ public class LibraryModel extends BaseModel<LibraryBean> {
 		return pk;
 	}
 
+	/**
+	 * Updates an existing library after checking that its name is unique.
+	 *
+	 * @param bean library data containing the ID and updated values
+	 * @throws ApplicationException      if the database operation fails
+	 * @throws DuplicateRecordException if another library already has this name
+	 */
 	@Override
 	public void update(LibraryBean bean) throws ApplicationException, DuplicateRecordException {
 
@@ -133,11 +153,24 @@ public class LibraryModel extends BaseModel<LibraryBean> {
 		}
 	}
 
+	/**
+	 * Finds a library by its exact name.
+	 *
+	 * @param libraryName library name to search for
+	 * @return the matching library, or {@code null} if none is found
+	 * @throws ApplicationException if the database operation fails
+	 */
 	public LibraryBean findByName(String libraryName) throws ApplicationException {
 
 		return findByUniqueColumn("NAME", libraryName);
 	}
 
+	/**
+	 * Builds SQL conditions from the populated library fields.
+	 *
+	 * @param bean library fields to use as filters; may be {@code null}
+	 * @return SQL conditions beginning with {@code AND}, or an empty string
+	 */
 	@Override
 	public String getWhereClause(LibraryBean bean) {
 
@@ -169,11 +202,21 @@ public class LibraryModel extends BaseModel<LibraryBean> {
 		return sql.toString();
 	}
 
+	/**
+	 * Returns the database table used for library records.
+	 *
+	 * @return the library table name
+	 */
 	@Override
 	public String getTable() {
 		return "ST_LIBRARY";
 	}
 
+	/**
+	 * Creates an empty library bean.
+	 *
+	 * @return a new {@link LibraryBean}
+	 */
 	@Override
 	public LibraryBean getBean() {
 		return new LibraryBean();

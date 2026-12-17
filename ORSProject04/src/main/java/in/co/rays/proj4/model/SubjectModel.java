@@ -11,8 +11,21 @@ import in.co.rays.proj4.exception.ApplicationException;
 import in.co.rays.proj4.exception.DuplicateRecordException;
 import in.co.rays.proj4.util.JDBCDataSource;
 
+/**
+ * Provides database operations for subject records.
+ *
+ * @author Lakhan Porwal
+ */
 public class SubjectModel extends BaseModel<SubjectBean> {
 
+	/**
+	 * Inserts a subject after checking that its name is unique.
+	 *
+	 * @param bean subject data to insert
+	 * @return the generated subject ID
+	 * @throws ApplicationException      if the database operation fails
+	 * @throws DuplicateRecordException if a subject with the same name exists
+	 */
 	@Override
 	public long add(SubjectBean bean) throws ApplicationException, DuplicateRecordException {
 
@@ -55,6 +68,13 @@ public class SubjectModel extends BaseModel<SubjectBean> {
 		return pk;
 	}
 
+	/**
+	 * Updates an existing subject after checking that its name is unique.
+	 *
+	 * @param bean subject data containing the ID and updated values
+	 * @throws ApplicationException      if the database operation fails
+	 * @throws DuplicateRecordException if another subject already has this name
+	 */
 	@Override
 	public void update(SubjectBean bean) throws ApplicationException, DuplicateRecordException {
 
@@ -89,11 +109,24 @@ public class SubjectModel extends BaseModel<SubjectBean> {
 		}
 	}
 
+	/**
+	 * Finds a subject by its exact name.
+	 *
+	 * @param name subject name to search for
+	 * @return the matching subject, or {@code null} if none is found
+	 * @throws ApplicationException if the database operation fails
+	 */
 	public SubjectBean findByName(String name) throws ApplicationException {
 
 		return findByUniqueColumn("NAME", name);
 	}
 
+	/**
+	 * Builds the SQL conditions used to filter subjects by populated bean fields.
+	 *
+	 * @param bean subject fields to use as filters
+	 * @return SQL conditions beginning with {@code AND}, or an empty string
+	 */
 	@Override
 	public String getWhereClause(SubjectBean bean) {
 
@@ -118,11 +151,21 @@ public class SubjectModel extends BaseModel<SubjectBean> {
 		return whereClause.toString();
 	}
 
+	/**
+	 * Returns the database table used for subject records.
+	 *
+	 * @return the subject table name
+	 */
 	@Override
 	public String getTable() {
 		return "ST_SUBJECT";
 	}
 
+	/**
+	 * Creates an empty subject bean.
+	 *
+	 * @return a new {@link SubjectBean}
+	 */
 	@Override
 	public SubjectBean getBean() {
 		return new SubjectBean();

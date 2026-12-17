@@ -9,8 +9,21 @@ import in.co.rays.proj4.exception.ApplicationException;
 import in.co.rays.proj4.exception.DuplicateRecordException;
 import in.co.rays.proj4.util.JDBCDataSource;
 
+/**
+ * Provides database operations for role records.
+ *
+ * @author Lakhan Porwal
+ */
 public class RoleModel extends BaseModel<RoleBean> {
 
+	/**
+	 * Inserts a role after checking that its name is unique.
+	 *
+	 * @param bean role data to insert
+	 * @return the generated role ID
+	 * @throws ApplicationException      if the database operation fails
+	 * @throws DuplicateRecordException if a role with the same name exists
+	 */
 	public long add(RoleBean bean) throws ApplicationException, DuplicateRecordException {
 
 		Connection conn = null;
@@ -53,6 +66,13 @@ public class RoleModel extends BaseModel<RoleBean> {
 		return pk;
 	}
 
+	/**
+	 * Updates an existing role after checking that its name is unique.
+	 *
+	 * @param bean role data containing the ID and updated values
+	 * @throws ApplicationException      if the database operation fails
+	 * @throws DuplicateRecordException if another role already has this name
+	 */
 	public void update(RoleBean bean) throws ApplicationException, DuplicateRecordException {
 
 		Connection conn = null;
@@ -85,10 +105,22 @@ public class RoleModel extends BaseModel<RoleBean> {
 		}
 	}
 
+	/**
+	 * Finds a role by its exact name.
+	 *
+	 * @param name role name to search for
+	 * @return the matching role, or {@code null} if none is found
+	 */
 	public RoleBean findByName(String name) {
 		return findByUniqueColumn("NAME", name);
 	}
 
+	/**
+	 * Builds SQL conditions from the populated role fields.
+	 *
+	 * @param bean role fields to use as filters; may be {@code null}
+	 * @return SQL conditions beginning with {@code AND}, or an empty string
+	 */
 	@Override
 	public String getWhereClause(RoleBean bean) {
 
@@ -113,11 +145,21 @@ public class RoleModel extends BaseModel<RoleBean> {
 		return sql.toString();
 	}
 
+	/**
+	 * Returns the database table used for role records.
+	 *
+	 * @return the role table name
+	 */
 	@Override
 	public String getTable() {
 		return "ST_ROLE";
 	}
 
+	/**
+	 * Creates an empty role bean.
+	 *
+	 * @return a new {@link RoleBean}
+	 */
 	@Override
 	public RoleBean getBean() {
 		return new RoleBean();

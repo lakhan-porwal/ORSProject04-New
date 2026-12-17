@@ -9,8 +9,21 @@ import in.co.rays.proj4.exception.ApplicationException;
 import in.co.rays.proj4.exception.DuplicateRecordException;
 import in.co.rays.proj4.util.JDBCDataSource;
 
+/**
+ * Provides database operations for college records.
+ *
+ * @author Lakhan Porwal
+ */
 public class CollegeModel extends BaseModel<CollegeBean> {
 
+	/**
+	 * Inserts a college after checking that its name is unique.
+	 *
+	 * @param bean college data to insert
+	 * @return the generated college ID
+	 * @throws ApplicationException      if the database operation fails
+	 * @throws DuplicateRecordException if a college with the same name exists
+	 */
 	@Override
 	public long add(CollegeBean bean) throws ApplicationException, DuplicateRecordException {
 
@@ -74,6 +87,13 @@ public class CollegeModel extends BaseModel<CollegeBean> {
 		return pk;
 	}
 
+	/**
+	 * Updates an existing college after checking that its name is unique.
+	 *
+	 * @param bean college data containing the ID and updated values
+	 * @throws ApplicationException      if the database operation fails
+	 * @throws DuplicateRecordException if another college already has this name
+	 */
 	@Override
 	public void update(CollegeBean bean) throws ApplicationException, DuplicateRecordException {
 
@@ -129,20 +149,43 @@ public class CollegeModel extends BaseModel<CollegeBean> {
 		}
 	}
 
+	/**
+	 * Finds a college by its exact name.
+	 *
+	 * @param name college name to search for
+	 * @return the matching college, or {@code null} if none is found
+	 * @throws ApplicationException if the database operation fails
+	 */
 	public CollegeBean findByName(String name) throws ApplicationException {
 		return findByUniqueColumn("NAME", name);
 	}
 
+	/**
+	 * Returns the database table used for college records.
+	 *
+	 * @return the college table name
+	 */
 	@Override
 	public String getTable() {
 		return "st_college";
 	}
 
+	/**
+	 * Creates an empty college bean.
+	 *
+	 * @return a new {@link CollegeBean}
+	 */
 	@Override
 	public CollegeBean getBean() {
 		return new CollegeBean();
 	}
 
+	/**
+	 * Builds SQL conditions from the populated college fields.
+	 *
+	 * @param bean college fields to use as filters; may be {@code null}
+	 * @return SQL conditions beginning with {@code AND}, or an empty string
+	 */
 	@Override
 	public String getWhereClause(CollegeBean bean) {
 
